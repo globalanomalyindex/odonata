@@ -52,6 +52,8 @@ Text moves along one path. Specialists never address each other; shared knowledg
 6. **Gate.** Reviewers run when the brief names them.
 7. **Decision.** The orchestrator accepts (commit or merge), or re-scopes once.
 
+The orchestrator appends one line to `docs/orchestration/events.jsonl` at every step above, and every stop, merge, ADR, and glossary change, and writes a `narrative.md` entry at each milestone. Format in `docs/orchestration/README.md`. The record is part of the case study: it shows how the team was run.
+
 ## Model tiers
 
 `opus` and `sonnet` resolve to the newest available release of each. Set `effort` only for the Chief Architect (`xhigh`); every other agent runs at its default.
