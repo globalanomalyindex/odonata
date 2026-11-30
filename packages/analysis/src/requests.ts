@@ -236,7 +236,7 @@ export interface GammaRow {
   atStop: Estimate1
 }
 
-export function gammaCalibration(size: number, seed: number, gammas = [1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3]): { rows: GammaRow[]; chosen: number | null } {
+export function gammaCalibration(size: number, seed: number, gammas = [1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3]): { rows: GammaRow[]; chosen: number | null; interpolated: number | null } {
   const players = drawPopulation({ size, seed })
   const rows = gammas.map((gamma) => {
     const outs = runSweepPopulation(players, seed, { generations: 8, config: withGamma(gamma) })
@@ -253,7 +253,16 @@ export function gammaCalibration(size: number, seed: number, gammas = [1.0, 1.05
     }
   })
   const ok = rows.find((r) => r.pooledG2to6.value >= 0.9)
-  return { rows, chosen: ok ? ok.gamma : null }
+  // Linear interpolation of the pooled coverage between the grid points that bracket 90%.
+  let interpolated: number | null = null
+  for (let i = 1; i < rows.length; i++) {
+    const a = rows[i - 1] as GammaRow
+    const b = rows[i] as GammaRow
+    if (a.pooledG2to6.value < 0.9 && b.pooledG2to6.value >= 0.9) {
+      interpolated = a.gamma + ((0.9 - a.pooledG2to6.value) * (b.gamma - a.gamma)) / (b.pooledG2to6.value - a.pooledG2to6.value)
+    }
+  }
+  return { rows, chosen: ok ? ok.gamma : null, interpolated }
 }
 
 export interface BootstrapRow {
@@ -263,6 +272,7 @@ export interface BootstrapRow {
   trueSd: number
   formulaSd: number
   meanBootstrapSd: number
+  /** Median over replicates of the delta-method SE of the vertex. */
   meanDeltaSe: number
   bootstrapOverTrue: number
   formulaOverTrue: number
@@ -323,7 +333,8 @@ export function bootstrapComparison(replicates: number, bootstrapped: number, re
     const f = formulaSd(0.85, cs.c, 1, 216, 4)
     const mb = boots.reduce((s, v) => s + v, 0) / boots.length
     const finiteDeltas = deltas.filter((d) => Number.isFinite(d))
-    const md = finiteDeltas.reduce((s, v) => s + v, 0) / finiteDeltas.length
+    // Median, not mean: the delta-method SE explodes on replicates whose curvature is near zero.
+    const md = median(finiteDeltas)
     return {
       label: cs.label, c: cs.c, replicates, trueSd, formulaSd: f, meanBootstrapSd: mb, meanDeltaSe: md,
       bootstrapOverTrue: mb / trueSd, formulaOverTrue: f / trueSd, deltaOverTrue: md / trueSd,
@@ -470,6 +481,8 @@ export interface StratumRow {
   lofDispersionG4: Estimate1
   lofEverByG8: Estimate1
   confirmedByG6: Estimate1
+  /** CONFIRMED by Generation 6 with the confirmed result more than 25% from the known peak. */
+  confirmedWrongByG6: Estimate1
   unresolvedAtG8: Estimate1
   flatRate: Record<string, Estimate1>
   falseFlatRate: Record<string, Estimate1>
@@ -477,7 +490,7 @@ export interface StratumRow {
   coverageG4: Estimate1
 }
 
-export function strataReport(groups: { name: string; outs: PlayerOutcome[] }[], margins = [0.02, 0.05, 0.1]): StratumRow[] {
+export function strataReport(groups: { name: string; outs: PlayerOutcome[] }[], margins = [0.02, 0.05, 0.1, 0.15, 0.2]): StratumRow[] {
   return groups.map(({ name, outs }) => {
     const flatRate: Record<string, Estimate1> = {}
     const falseFlatRate: Record<string, Estimate1> = {}
@@ -495,6 +508,10 @@ export function strataReport(groups: { name: string; outs: PlayerOutcome[] }[], 
       lofDispersionG4: proportion(outs.map((o) => atGeneration(o, 4).lackOfFitDispersionP < half)),
       lofEverByG8: proportion(outs.map((o) => o.generations.some((r) => r.lackOfFitFlag))),
       confirmedByG6: shareReaching(outs, 'CONFIRMED', 6),
+      confirmedWrongByG6: proportion(outs.map((o) => {
+        const r = firstStatus(o, 'CONFIRMED', 6)
+        return r !== null && !Number.isNaN(r.error) && Math.abs(r.error) > WITHIN_25
+      })),
       unresolvedAtG8: proportion(outs.map((o) => firstStatus(o, 'CONFIRMED', 8) === null && firstStatus(o, 'CONFIRMED_FLAT', 8) === null)),
       flatRate,
       falseFlatRate,
