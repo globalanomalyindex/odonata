@@ -1,0 +1,14 @@
+{
+  "name": "odonata",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.4.0",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -b packages/*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
