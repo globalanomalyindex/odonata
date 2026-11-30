@@ -26,6 +26,7 @@
  * averaged over the two sides, where n_per_minute is Prey per session minute.
  */
 import { createRng, type Rng } from './rng.ts'
+import { TIMING } from './simulatedPlayer.ts'
 
 export type MissRule = 'stays' | 'leaves'
 
@@ -40,7 +41,6 @@ export interface StrikeModel {
   gamma: number
 }
 
-export const LATENCY = 0.2
 export const LIFE_LATENCIES = 13
 
 export interface EncounterResult {
@@ -58,17 +58,17 @@ function strikeProb(m: StrikeModel, d: number): number {
 }
 
 export function encounter(m: StrikeModel, d: number, rule: MissRule, lockout: number, rng: Rng): EncounterResult {
-  const life = LIFE_LATENCIES * LATENCY
+  const life = LIFE_LATENCIES * TIMING.latency
   const meanA = m.a0 * 2 ** (m.beta * d)
   const q = strikeProb(m, d)
-  const gap = LATENCY * rng.between(2, 4)
+  const gap = TIMING.latency * rng.between(2, 4)
   let t = (rng.gamma(4) * meanA) / 4
   let misses = 0
   for (;;) {
     if (t > life) return { capture: 0, clock: life, session: life + gap, misses }
     if (rng.uniform() < q) return { capture: 1, clock: t, session: t + gap, misses }
     misses++
-    const lock = lockout * LATENCY
+    const lock = lockout * TIMING.latency
     if (rule === 'leaves') return { capture: 0, clock: t + lock, session: t + lock + gap, misses }
     const reaim = (rng.gamma(4) * meanA * 0.5) / 4
     t += Math.max(lock, reaim)

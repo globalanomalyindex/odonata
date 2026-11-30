@@ -132,17 +132,17 @@ Chosen GAMMA (smallest grid value with pooled G2-6 coverage >= 90%): 1.25; linea
 
 | Case | c | True SD (300 replicates) | Formula SD | Mean bootstrap SD | Mean delta-method SE | Boot/true | Formula/true | Delta/true | Bootstrap 90% percentile coverage |
 | - | - | - | - | - | - | - | - | - | - |
-| benign, centred, fixed window | 0.12 | 0.263 | 0.162 | 0.285 | 0.162 | 1.085 | 0.615 | 0.617 | 90.0% ± 4.7 (n=40) |
-| benign, centred, fixed window | 0.2 | 0.132 | 0.097 | 0.141 | 0.092 | 1.068 | 0.733 | 0.693 | 85.0% ± 5.6 (n=40) |
-| benign, centred, fixed window | 0.3 | 0.057 | 0.065 | 0.065 | 0.056 | 1.135 | 1.136 | 0.978 | 85.0% ± 5.6 (n=40) |
-| all nuisances, Design 3 as specified | 0.2 | 0.106 | 0.097 | 0.144 | 0.094 | 1.361 | 0.914 | 0.886 | 85.0% ± 5.6 (n=40) |
+| benign, centred, fixed window | 0.12 | 0.260 | 0.162 | 0.290 | 0.169 | 1.113 | 0.621 | 0.649 | 90.0% ± 4.7 (n=40) |
+| benign, centred, fixed window | 0.2 | 0.121 | 0.097 | 0.148 | 0.093 | 1.230 | 0.803 | 0.767 | 87.5% ± 5.2 (n=40) |
+| benign, centred, fixed window | 0.3 | 0.060 | 0.065 | 0.068 | 0.055 | 1.132 | 1.083 | 0.921 | 87.5% ± 5.2 (n=40) |
+| all nuisances, Design 3 as specified | 0.2 | 0.108 | 0.097 | 0.144 | 0.092 | 1.331 | 0.899 | 0.854 | 82.5% ± 6.0 (n=40) |
 
 ## Request 3: three designs, Generation 4
 
 | Design | RMSE (oct) | Median abs error | Within 15% all | Within 15% peaked | Within 25% all | Coverage all | Coverage peaked | Median width | Fitness within 2% |
 | - | - | - | - | - | - | - | - | - | - |
 | Design 1: replica + tournament | 0.652 ± 0.016 (n=1000) | 0.412 | 24.2% ± 1.4 (n=1000) | 29.6% ± 2.3 (n=405) | 40.1% ± 1.5 (n=1000) | 30.6% ± 1.5 (n=1000) | 35.6% ± 2.4 (n=405) | 0.500 ± 0.000 (n=1000) | 47.4% ± 1.6 (n=1000) |
-| Design 2: Bayesian optimisation (GP + expected improvement) | 0.774 ± 0.023 (n=1000) | 0.338 | 30.9% ± 1.5 (n=1000) | 38.5% ± 2.4 (n=405) | 47.3% ± 1.6 (n=1000) | 72.9% ± 1.4 (n=1000) | 77.0% ± 2.1 (n=405) | 1.300 ± 0.045 (n=1000) | 54.3% ± 1.6 (n=1000) |
+| Design 2: Bayesian optimisation (GP + expected improvement) | 0.927 ± 0.025 (n=1000) | 0.367 | 31.3% ± 1.5 (n=1000) | 38.8% ± 2.4 (n=405) | 45.3% ± 1.6 (n=1000) | 66.8% ± 1.5 (n=1000) | 74.8% ± 2.2 (n=405) | 1.005 ± 0.060 (n=1000) | 49.4% ± 1.6 (n=1000) |
 | Design 3: sweep + pooled quadratic + Fieller (memo 3.1) | 0.342 ± 0.017 (n=1000) | 0.148 | 63.8% ± 1.5 (n=1000) | 82.5% ± 1.9 (n=405) | 79.9% ± 1.3 (n=1000) | 88.2% ± 1.0 (n=1000) | 81.2% ± 1.9 (n=405) | 0.994 ± 0.046 (n=1000) | 89.2% ± 1.0 (n=1000) |
 
 ## Request 4: order and Warm-up, Generation 4
@@ -192,16 +192,16 @@ Chosen GAMMA (smallest grid value with pooled G2-6 coverage >= 90%): 1.25; linea
 
 | Rule | Lockout (latencies) | D/min min | median | max | c median | CV1 median | Capture ratio median | Peak shift median (oct) |
 | - | - | - | - | - | - | - | - | - |
-| stays | 3 | 0.914 | 1.565 | 3.780 | 0.182 | 0.679 | 0.959 | -0.202 |
-| stays | 4 | 0.843 | 1.562 | 3.356 | 0.200 | 0.720 | 0.942 | -0.093 |
-| stays | 5 | 0.683 | 1.162 | 3.047 | 0.179 | 0.769 | 0.921 | 0.127 |
-| stays | 6 | 0.698 | 1.199 | 3.010 | 0.193 | 0.794 | 0.911 | 0.231 |
-| stays | 6.5 | 0.659 | 0.933 | 2.651 | 0.178 | 0.806 | 0.899 | 0.167 |
-| leaves | 3 | 0.385 | 0.783 | 1.829 | 0.159 | 0.910 | 0.757 | 0.202 |
-| leaves | 4 | 0.421 | 0.742 | 1.765 | 0.157 | 0.935 | 0.772 | 0.352 |
-| leaves | 5 | 0.308 | 0.719 | 1.616 | 0.177 | 0.989 | 0.764 | 0.213 |
-| leaves | 6 | 0.348 | 0.821 | 1.563 | 0.168 | 0.987 | 0.776 | 0.514 |
-| leaves | 6.5 | 0.386 | 0.737 | 1.878 | 0.185 | 0.989 | 0.797 | 0.484 |
+| stays | 3 | 1.021 | 1.548 | 3.647 | 0.187 | 0.677 | 0.958 | -0.306 |
+| stays | 4 | 0.770 | 1.383 | 3.451 | 0.192 | 0.729 | 0.939 | -0.094 |
+| stays | 5 | 0.798 | 1.162 | 2.955 | 0.181 | 0.761 | 0.921 | 0.120 |
+| stays | 6 | 0.678 | 1.009 | 2.819 | 0.172 | 0.807 | 0.903 | 0.235 |
+| stays | 6.5 | 0.683 | 0.901 | 2.666 | 0.176 | 0.815 | 0.898 | 0.099 |
+| leaves | 3 | 0.310 | 0.715 | 1.675 | 0.162 | 0.913 | 0.749 | 0.229 |
+| leaves | 4 | 0.313 | 0.730 | 1.729 | 0.154 | 0.942 | 0.761 | 0.356 |
+| leaves | 5 | 0.409 | 0.671 | 1.738 | 0.162 | 0.967 | 0.784 | 0.343 |
+| leaves | 6 | 0.357 | 0.812 | 1.693 | 0.183 | 0.951 | 0.794 | 0.412 |
+| leaves | 6.5 | 0.439 | 0.667 | 1.858 | 0.168 | 0.965 | 0.811 | 0.498 |
 
 ## Request 6: strata
 

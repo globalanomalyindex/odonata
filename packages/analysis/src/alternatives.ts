@@ -145,6 +145,12 @@ interface GpFit {
   l: number[][]
   alpha: number[]
   data: SimpleVisit[]
+  /**
+   * Pooled mean of log Fitness. The GP models logF - offset, so the zero-mean
+   * prior and the constant kernel term (SD GP_CONST_SD) act as a vague prior on
+   * the remaining level instead of shrinking a raw level of about 3.7 toward 0.
+   */
+  offset: number
 }
 
 function gpFit(data: SimpleVisit[], h: GpHyper): GpFit | null {
@@ -164,14 +170,15 @@ function gpFit(data: SimpleVisit[], h: GpHyper): GpFit | null {
   }
   const l = cholesky(k)
   if (l === null) return null
-  return { h, l, alpha: choleskySolve(l, data.map((d) => d.logF)), data }
+  const offset = data.reduce((s, d) => s + d.logF, 0) / n
+  return { h, l, alpha: choleskySolve(l, data.map((d) => d.logF - offset)), data, offset }
 }
 
 function logMarginal(fit: GpFit): number {
   let ld = 0
   for (let i = 0; i < fit.l.length; i++) ld += Math.log((fit.l[i] as number[])[i] as number)
   let q = 0
-  fit.data.forEach((d, i) => (q += d.logF * (fit.alpha[i] as number)))
+  fit.data.forEach((d, i) => (q += (d.logF - fit.offset) * (fit.alpha[i] as number)))
   return -0.5 * q - ld
 }
 
@@ -194,7 +201,7 @@ function chooseHyper(data: SimpleVisit[]): GpHyper {
 
 function predict(fit: GpFit, x: number): { m: number; s2: number } {
   const ks = fit.data.map((d) => kernel(fit.h, x, d.x))
-  let m = 0
+  let m = fit.offset
   ks.forEach((k, i) => (m += k * (fit.alpha[i] as number)))
   const v = choleskySolve(fit.l, ks)
   let q = 0

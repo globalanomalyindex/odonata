@@ -71,7 +71,7 @@ export const DEFAULT_SWEEP: SweepOptions = {
 }
 
 /** Vertex SD by the delta method from the (unscaled by GAMMA) covariance. */
-function vertexSe(est: Estimate, gamma: number): number {
+export function vertexSe(est: Estimate, gamma: number): number {
   if (!(est.a < 0)) return NaN
   const g2 = gamma * gamma
   const a = est.a

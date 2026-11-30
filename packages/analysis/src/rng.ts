@@ -50,6 +50,16 @@ export class Rng {
     if ((this.s0 | this.s1 | this.s2 | this.s3) === 0) this.s0 = 1
   }
 
+  /** A generator with its raw xoshiro128** state set directly (for reference-vector tests). */
+  static fromState(s0: number, s1: number, s2: number, s3: number): Rng {
+    const r = new Rng(0)
+    r.s0 = s0 >>> 0
+    r.s1 = s1 >>> 0
+    r.s2 = s2 >>> 0
+    r.s3 = s3 >>> 0
+    return r
+  }
+
   /** Next raw 32-bit output of xoshiro128**. */
   nextUint32(): number {
     const result = Math.imul(rotl(Math.imul(this.s1, 5), 7), 9) >>> 0

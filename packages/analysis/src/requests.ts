@@ -9,11 +9,11 @@ import {
   simulateSweep, simulateSweepPopulation, WITHIN_15, WITHIN_25, type GenerationOutcome, type PlayerOutcome, type SweepOptions,
 } from './experiment.ts'
 import {
-  ALL, FLAT, MIDDLE, PEAKED, atGeneration, biasTowardHabitual, confirmedWithin, coverage, firstStatus, fitnessWithin,
+  FLAT, MIDDLE, PEAKED, atGeneration, biasTowardHabitual, confirmedWithin, coverage, firstStatus, fitnessWithin,
   medianWidth, meanWithSe, proportion, rmse, shareReaching, shareWithin, stoppingGeneration, type Estimate1, type StratumFilter,
 } from './metrics.ts'
 import { discriminability, strikePanel, type MissRule } from './missProxy.ts'
-import { createRng } from './rng.ts'
+import { createRng, deriveSeed } from './rng.ts'
 import { DEFAULT_SELECTION, estimate, fitnessFromPrey, type SelectionConfig, type VisitRecord } from './selection.ts'
 import { drawPlayer, drawPopulation, type Level0Player, type PopulationOptions } from './simulatedPlayer.ts'
 import { median, normalCdf, standardDeviation } from './stats.ts'
@@ -319,12 +319,12 @@ export function bootstrapComparison(replicates: number, bootstrapped: number, re
     const deltas: number[] = []
     const covers: boolean[] = []
     for (let r = 0; r < replicates; r++) {
-      const trace = simulateSweep(p, seed + 1000 * (r + 1), { generations: 4, ...cs.sweep }, r < bootstrapped)
+      const trace = simulateSweep(p, deriveSeed(seed, 0xb5, r), { generations: 4, ...cs.sweep }, r < bootstrapped)
       const g4 = atGeneration(trace.outcome, 4)
       errs.push(g4.error)
       deltas.push(g4.vertexSe)
       if (r < bootstrapped) {
-        const b = bootstrapOverPrey(trace.visits, trace.prey, reps, seed + r, DEFAULT_SELECTION)
+        const b = bootstrapOverPrey(trace.visits, trace.prey, reps, deriveSeed(seed, 0xb6, r), DEFAULT_SELECTION)
         boots.push(b.sd)
         covers.push(b.lo <= p.ideal && p.ideal <= b.hi)
       }
@@ -448,7 +448,7 @@ export function missComparison(panelSize: number, seed: number, gridPrey = 4000,
   const rows: MissRow[] = []
   for (const rule of ['stays', 'leaves'] as const) {
     for (const lockout of [3, 4, 5, 6, 6.5]) {
-      const rs = panel.map((m, i) => discriminability(m, rule, lockout, seed + i, gridPrey, measurePrey))
+      const rs = panel.map((m, i) => discriminability(m, rule, lockout, deriveSeed(seed, 0x5f, i), gridPrey, measurePrey))
       const ds = rs.map((r) => r.discriminabilityPerMinute)
       rows.push({
         rule, lockout, dMin: Math.min(...ds), dMedian: median(ds), dMax: Math.max(...ds),
@@ -486,6 +486,8 @@ export interface StratumRow {
   unresolvedAtG8: Estimate1
   flatRate: Record<string, Estimate1>
   falseFlatRate: Record<string, Estimate1>
+  /** Among CONFIRMED_FLAT results, the share whose Ideal range was a bounded Fieller set (not the whole explored span). */
+  flatBoundedShare: Record<string, Estimate1>
   within15G4: Estimate1
   coverageG4: Estimate1
 }
@@ -494,10 +496,12 @@ export function strataReport(groups: { name: string; outs: PlayerOutcome[] }[], 
   return groups.map(({ name, outs }) => {
     const flatRate: Record<string, Estimate1> = {}
     const falseFlatRate: Record<string, Estimate1> = {}
+    const flatBoundedShare: Record<string, Estimate1> = {}
     for (const m of margins) {
       const firsts = outs.map((o) => firstFlatAtMargin(o, m, 8))
       flatRate[`${m}`] = proportion(firsts.map((r) => r !== null))
       falseFlatRate[`${m}`] = proportion(firsts.map((r) => r !== null && r.trueRangeLoss > -Math.log(1 - m)))
+      flatBoundedShare[`${m}`] = proportion(firsts.filter((r): r is GenerationOutcome => r !== null).map((r) => r.bounded))
     }
     const half = DEFAULT_SELECTION.lackOfFitAlpha / 2
     return {
@@ -515,6 +519,7 @@ export function strataReport(groups: { name: string; outs: PlayerOutcome[] }[], 
       unresolvedAtG8: proportion(outs.map((o) => firstStatus(o, 'CONFIRMED', 8) === null && firstStatus(o, 'CONFIRMED_FLAT', 8) === null)),
       flatRate,
       falseFlatRate,
+      flatBoundedShare,
       within15G4: shareWithin(outs.filter((o) => !Number.isNaN(o.ideal)), 4, WITHIN_15),
       coverageG4: coverage(outs, 4),
     }
@@ -621,4 +626,3 @@ export function cMeasurement(size: number, seed: number, cs = [0.06, 0.12, 0.2, 
   return rows
 }
 
-export { ALL }

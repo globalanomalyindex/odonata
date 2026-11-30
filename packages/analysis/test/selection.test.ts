@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { vertexSe } from '../src/experiment.ts'
 import { createRng } from '../src/rng.ts'
 import {
   DEFAULT_SELECTION, estimate, fitnessFromPrey, planSweepGeneration, stopStatus, warmupSchedule, type VisitRecord,
@@ -53,6 +54,33 @@ describe('estimate', () => {
     expect(est.xHat).toBeCloseTo(peak, 6)
     expect(est.bounded).toBe(true)
     expect(est.hi - est.lo).toBeLessThan(0.01)
+  })
+
+  it('puts the Fieller endpoints where (b + 2au)^2 = t^2 Var(b + 2au)', () => {
+    let checked = 0
+    for (let s = 0; s < 20; s++) {
+      const est = estimate(syntheticVisits((x) => -0.3 * (x - 0.1) ** 2, 3, 0.08, 300 + s))
+      if (!est.bounded || est.lo <= est.spanLo || est.hi >= est.spanHi) continue
+      for (const end of [est.lo, est.hi]) {
+        const u = end - est.xbar
+        const lhs = (est.b + 2 * est.a * u) ** 2
+        const rhs = est.tCrit ** 2 * (est.vbb + 4 * u * est.vab + 4 * u * u * est.vaa)
+        expect(Math.abs(lhs - rhs)).toBeLessThan(1e-9 * Math.max(1, rhs))
+      }
+      checked++
+    }
+    expect(checked).toBeGreaterThan(10)
+  })
+
+  it('computes the delta-method vertex SE as in a hand-worked case', () => {
+    // x = xbar - b/(2a); dx/db = -1/(2a) = 1, dx/da = b/(2a^2) = 0.4 at a = -0.5, b = 0.2.
+    // Var = 1^2 * 0.04 + 2 * 1 * 0.4 * 0.002 + 0.4^2 * 0.01 = 0.0432, SE = 0.207846...
+    const base = { xHat: 0, lo: 0, hi: 0, bounded: true, a: -0.5, b: 0.2, df: 10, tCrit: 1.8, xbar: 0, spanLo: -1, spanHi: 1,
+      lackOfFit: { pShape: 1, pDispersion: 1, flagged: false }, flatLossBound: 0 }
+    expect(vertexSe({ ...base, vaa: 0.01, vab: 0.002, vbb: 0.04 }, 1)).toBeCloseTo(Math.sqrt(0.0432), 12)
+    // The stored covariance is GAMMA^2-inflated; vertexSe removes the inflation.
+    expect(vertexSe({ ...base, vaa: 0.04, vab: 0.008, vbb: 0.16 }, 2)).toBeCloseTo(Math.sqrt(0.0432), 12)
+    expect(Number.isNaN(vertexSe({ ...base, a: 0.1, vaa: 0.01, vab: 0, vbb: 0.04 }, 1))).toBe(true)
   })
 
   it('returns the explored span when Fitness is flat', () => {

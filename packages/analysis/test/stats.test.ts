@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createRng, deriveSeed } from '../src/rng.ts'
+import { createRng, deriveSeed, Rng } from '../src/rng.ts'
 import { fCdf, fQuantile, normalQuantile, tQuantile, weightedLeastSquares, chiSquareCdf } from '../src/stats.ts'
 
 describe('seeded PRNG', () => {
@@ -12,6 +12,14 @@ describe('seeded PRNG', () => {
     const xc = Array.from({ length: 5 }, () => c.uniform())
     expect(xa).toEqual(xb)
     expect(xa).not.toEqual(xc)
+  })
+
+  it('matches xoshiro128** reference output for state [1, 2, 3, 4]', () => {
+    // First three values derived by hand from the algorithm (result = rotl(s1 * 5, 7) * 9):
+    // 11520, 0, 5927040. The full vector is the published reference (rand_xoshiro test vector).
+    const r = Rng.fromState(1, 2, 3, 4)
+    const out = Array.from({ length: 10 }, () => r.nextUint32())
+    expect(out).toEqual([11520, 0, 5927040, 70819200, 2031721883, 1637235492, 1287239034, 3734860849, 3729100597, 4258142804])
   })
 
   it('derives independent child seeds from keys', () => {
