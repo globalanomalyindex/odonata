@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { simulateBayesOpt, simulateTournament } from '../src/alternatives.ts'
 import { simulateSweep, simulateSweepPopulation, WITHIN_15 } from '../src/experiment.ts'
-import { coverage, shareWithin } from '../src/metrics.ts'
+import { endingUnder } from '../src/changeRequests.ts'
+import { PEAKED, coverage, firstEnding, firstStatus, shareWithin } from '../src/metrics.ts'
+import { DEFAULT_SELECTION } from '../src/selection.ts'
 import { discriminability, strikePanel } from '../src/missProxy.ts'
 import { equivarianceCheck, missComparison, simulateMain, simulateSpecial, strataReport, vTable, cSweep } from '../src/requests.ts'
 import { drawPlayer, drawPopulation, logCurve } from '../src/simulatedPlayer.ts'
@@ -56,11 +58,11 @@ describe('Level 0 Simulated player', () => {
     }
   })
 
-  it('draws the memo 6 strata in about the memo 7 proportions', () => {
+  it('draws the strata in the proportions the log-uniform c prior implies (peaked c >= 0.15: log 2 / log 10)', () => {
     const pop = drawPopulation({ size: 2000, seed: 1 })
     const share = (s: string) => pop.filter((p) => p.stratum === s).length / pop.length
-    expect(share('peaked')).toBeGreaterThan(0.36)
-    expect(share('peaked')).toBeLessThan(0.44)
+    expect(share('peaked')).toBeGreaterThan(0.27)
+    expect(share('peaked')).toBeLessThan(0.33)
     expect(share('flat')).toBeGreaterThan(0.26)
     expect(share('flat')).toBeLessThan(0.34)
   })
@@ -87,15 +89,44 @@ describe('Selection on Level 0 (small populations)', () => {
     expect(equivarianceCheck(20, 8).maxDeviation).toBeLessThan(1e-9)
   })
 
-  it('implements CONFIRMED_FLAT: rare on peaked Players, reported per stratum', () => {
+  it('implements FLAT_TOP: common on exactly flat Fitness, rare on peaked Players', () => {
     const main = simulateMain(150, 6)
     const flat = simulateSpecial(150, 6, 'exactlyFlat')
-    const rows = strataReport([{ name: 'main', outs: main }, { name: 'exactly flat', outs: flat }])
-    const mainRow = rows[0]!
-    expect(mainRow.falseFlatRate['0.02']!.value).toBeLessThan(0.05)
+    const rows = strataReport([{ name: 'peaked', outs: main.filter(PEAKED) }, { name: 'exactly flat', outs: flat }])
+    expect(rows[0]!.flatTopByG8.value).toBeLessThan(0.1)
+    expect(rows[1]!.flatTopByG8.value).toBeGreaterThan(0.4)
     expect(rows[1]!.confirmedByG6.value).toBeLessThan(0.1)
-    const table = vTable(main, flat, { maxDeviation: 0 })
-    expect(table.find((r) => r.id === 'V7')).toBeDefined()
+    const table = vTable({ main, exactlyFlat: flat, atC015: main, equivariance: { maxDeviation: 0 }, designs: null })
+    for (const id of ['V7', 'V11', 'V12', 'V4b CONFIRMED']) expect(table.find((r) => r.id === id)).toBeDefined()
+  })
+
+  it('ends Selection at its first ending: a FLAT_TOP result is not later counted as CONFIRMED', () => {
+    const flat = simulateSpecial(150, 6, 'exactlyFlat')
+    for (const o of flat) {
+      const end = firstEnding(o, 8)
+      if (end === null) continue
+      expect(firstStatus(o, end.status, 8)).toBe(end)
+      for (const s of ['CONFIRMED', 'FLAT_TOP', 'UNRESOLVED'] as const) if (s !== end.status) expect(firstStatus(o, s, 8)).toBeNull()
+    }
+  })
+
+  it('re-evaluates the ending under other FLAT_TOP constants exactly as the stop rule does (ST-4 grid)', () => {
+    const outs = [...simulateMain(80, 7), ...simulateSpecial(80, 7, 'exactlyFlat')]
+    for (const o of outs) {
+      const a = endingUnder(o, 8, DEFAULT_SELECTION)
+      const b = firstEnding(o, 8)
+      expect(a?.generation ?? null).toBe(b?.generation ?? null)
+      expect(a?.ending ?? null).toBe(b?.status ?? null)
+    }
+  })
+
+  it('moves the Familiarity centre and the known peak with use under ST-12', () => {
+    const p = drawPlayer(5, { size: 6, seed: 12, fixedC: 0.04 })
+    const fixed = simulateSweep(p, 12, { generations: 3, provisionalBetweenGenerations: true }).outcome
+    const moved = simulateSweep(p, 12, { generations: 3, provisionalBetweenGenerations: true, familiarityFollowsUse: 1 }).outcome
+    expect(fixed.generations.every((r) => r.ideal === p.ideal)).toBe(true)
+    expect(moved.generations[0]!.ideal).toBe(p.ideal)
+    expect(moved.generations[2]!.ideal).not.toBe(p.ideal)
   })
 
   it('records per-Prey data for the bootstrap when asked', () => {

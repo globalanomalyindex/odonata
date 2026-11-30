@@ -1,9 +1,10 @@
 /**
- * Validation metrics over Simulated-player outcomes (memo 7, V table and
- * fallback table), each with its Monte Carlo standard error.
+ * Validation metrics over Simulated-player outcomes (spec 2.5, the V table
+ * and the fallback table), each with its Monte Carlo standard error.
  */
-import { WITHIN_15, WITHIN_25, type GenerationOutcome, type PlayerOutcome } from './experiment.ts'
+import type { GenerationOutcome, PlayerOutcome } from './experiment.ts'
 import { createRng } from './rng.ts'
+import type { SelectionStatus } from './selection.ts'
 import { median } from './stats.ts'
 
 export interface Estimate1 {
@@ -73,19 +74,24 @@ export function fitnessWithin(outs: PlayerOutcome[], g: number, loss: number, fi
   return proportion(outs.filter(filter).map((o) => atGeneration(o, g).fitnessRatio >= 1 - loss))
 }
 
-/** First Generation <= gMax whose status is `status`, or null. */
-export function firstStatus(o: PlayerOutcome, status: GenerationOutcome['status'], gMax: number): GenerationOutcome | null {
+/** Where Selection ends by Generation gMax: the first Generation whose status is not PROVISIONAL, or null. */
+export function firstEnding(o: PlayerOutcome, gMax: number): GenerationOutcome | null {
   for (const r of o.generations) {
     if (r.generation > gMax) break
-    if (r.status === status) return r
+    if (r.status !== 'PROVISIONAL') return r
   }
   return null
 }
 
-/** First non-CONTINUE status (where Selection stops), or the last simulated Generation. */
+/** The Generation at which Selection ended with `status` by gMax, or null (Selection ends at its first non-PROVISIONAL status). */
+export function firstStatus(o: PlayerOutcome, status: SelectionStatus, gMax: number): GenerationOutcome | null {
+  const r = firstEnding(o, gMax)
+  return r !== null && r.status === status ? r : null
+}
+
+/** First non-PROVISIONAL status (where Selection ends), or the last simulated Generation. */
 export function stoppingGeneration(o: PlayerOutcome): GenerationOutcome {
-  for (const r of o.generations) if (r.status !== 'CONTINUE') return r
-  return o.generations[o.generations.length - 1] as GenerationOutcome
+  return firstEnding(o, Infinity) ?? (o.generations[o.generations.length - 1] as GenerationOutcome)
 }
 
 /** V6: among Players CONFIRMED by Generation gMax, share within tol at the confirming Generation. */
@@ -94,16 +100,29 @@ export function confirmedWithin(outs: PlayerOutcome[], gMax: number, tol: number
   return proportion(rs.map((r) => Math.abs(r.error) <= tol))
 }
 
-export function shareReaching(outs: PlayerOutcome[], status: GenerationOutcome['status'], gMax: number, filter: StratumFilter = ALL): Estimate1 {
+/** Share of Players whose Selection ended with `status` by Generation gMax. */
+export function shareReaching(outs: PlayerOutcome[], status: SelectionStatus, gMax: number, filter: StratumFilter = ALL): Estimate1 {
   return proportion(outs.filter(filter).map((o) => firstStatus(o, status, gMax) !== null))
 }
 
-/** V8: mean signed error toward the habitual value, octaves. */
-export function biasTowardHabitual(outs: PlayerOutcome[], g: number, filter: StratumFilter = ALL): Estimate1 {
+/** Shares of each status after gMax Generations (PROVISIONAL: Selection still running). */
+export function statusShares(outs: PlayerOutcome[], gMax: number, filter: StratumFilter = ALL): Record<SelectionStatus, Estimate1> {
+  const sel = outs.filter(filter)
+  const ends = sel.map((o) => firstEnding(o, gMax))
+  const share = (s: SelectionStatus) => proportion(ends.map((r) => (r === null ? s === 'PROVISIONAL' : r.status === s)))
+  return { CONFIRMED: share('CONFIRMED'), FLAT_TOP: share('FLAT_TOP'), UNRESOLVED: share('UNRESOLVED'), PROVISIONAL: share('PROVISIONAL') }
+}
+
+/**
+ * V8: mean signed error along the direction of the Current sensitivity
+ * (positive: toward it), Octaves, against the Generation's known peak.
+ */
+export function biasTowardCurrentSensitivity(outs: PlayerOutcome[], g: number, filter: StratumFilter = ALL): Estimate1 {
   return meanWithSe(
     outs.filter(filter).filter((o) => !Number.isNaN(o.ideal)).map((o) => {
-      const dir = Math.sign(o.habitual - o.ideal)
-      return atGeneration(o, g).error * (dir === 0 ? 0 : dir)
+      const r = atGeneration(o, g)
+      const dir = Math.sign(o.currentSensitivity - r.ideal)
+      return r.error * (dir === 0 ? 0 : dir)
     }),
   )
 }

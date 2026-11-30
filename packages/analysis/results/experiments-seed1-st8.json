@@ -1,0 +1,562 @@
+{
+  "seed": 1,
+  "part": "st8",
+  "script": "packages/analysis/scripts/experiments.ts",
+  "selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "specV1Selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "adoptedEqualsSpecV1": true,
+  "st8": [
+    {
+      "clockMs": 100,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.2,
+      "medianMinutes": 5.770255950657507,
+      "v1": {
+        "value": 0.8421052631578947,
+        "se": 0.014788197024974118,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.045104820985570865,
+        "se": 0.007825616626698992,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.35278003880135816,
+        "se": 0.011949013601634398,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 100,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.6,
+      "medianMinutes": 6.230626141140016,
+      "v1": {
+        "value": 0.8042763157894737,
+        "se": 0.016090611211526454,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.051740753980152904,
+        "se": 0.009433871629502648,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.4249517331796433,
+        "se": 0.013887344810967707,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 100,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 1,
+      "medianMinutes": 7.137066082444785,
+      "v1": {
+        "value": 0.8092105263157895,
+        "se": 0.015935150777092504,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.012270467628094849,
+        "se": 0.00953961658431432,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.4266944213868822,
+        "se": 0.01609173658647726,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 150,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.2,
+      "medianMinutes": 8.413927708275772,
+      "v1": {
+        "value": 0.8404605263157895,
+        "se": 0.014850495629065963,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.039916023484402985,
+        "se": 0.007572868348123069,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3409290404641387,
+        "se": 0.011546928702266012,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 150,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.6,
+      "medianMinutes": 9.16238812771608,
+      "v1": {
+        "value": 0.8305921052631579,
+        "se": 0.015212792181257205,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.057009977258013364,
+        "se": 0.008774793579715279,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3964431172789074,
+        "se": 0.012940344240285824,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 150,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 1,
+      "medianMinutes": 8.798919431192253,
+      "v1": {
+        "value": 0.8075657894736842,
+        "se": 0.01598741719174418,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.04529936698587217,
+        "se": 0.009499062680044518,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.4271137835007791,
+        "se": 0.014571732772533222,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 200,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.2,
+      "medianMinutes": 11.126474315596724,
+      "v1": {
+        "value": 0.8421052631578947,
+        "se": 0.014788197024974118,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.039073284029137866,
+        "se": 0.007629261617981696,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3433362514550475,
+        "se": 0.012439208834191183,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 200,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.6,
+      "medianMinutes": 11.858516599852134,
+      "v1": {
+        "value": 0.8421052631578947,
+        "se": 0.014788197024974118,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.05306446988766216,
+        "se": 0.008160187517406449,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3686822072498365,
+        "se": 0.011843203642311815,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 200,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 1,
+      "medianMinutes": 12.128178842747545,
+      "v1": {
+        "value": 0.8223684210526315,
+        "se": 0.015500350224610444,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.06537089972861092,
+        "se": 0.009330308878852443,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.42225066893628316,
+        "se": 0.014699383115940687,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 400,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.2,
+      "medianMinutes": 22.2651880994991,
+      "v1": {
+        "value": 0.8404605263157895,
+        "se": 0.014850495629065963,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.041478335385828714,
+        "se": 0.007881632001013635,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.35482189642436734,
+        "se": 0.014275184047908184,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 400,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 0.6,
+      "medianMinutes": 22.745323599375325,
+      "v1": {
+        "value": 0.8355263157894737,
+        "se": 0.015034067203045712,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.03987131936048027,
+        "se": 0.007600258610691977,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.34214005915032975,
+        "se": 0.011385483574354859,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 400,
+      "preyTime": "scaled with the clock",
+      "tauAdapt": 1,
+      "medianMinutes": 23.372686328248392,
+      "v1": {
+        "value": 0.8305921052631579,
+        "se": 0.015212792181257205,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.04929672467298795,
+        "se": 0.00802818201557487,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3623108172652437,
+        "se": 0.01199881747089008,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 100,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.2,
+      "medianMinutes": 9.516409026280556,
+      "v1": {
+        "value": 0.8421052631578947,
+        "se": 0.014788197024974118,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.040913906813926273,
+        "se": 0.007655187637771605,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3447015251083056,
+        "se": 0.012364201786009712,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 100,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.6,
+      "medianMinutes": 9.469215228199719,
+      "v1": {
+        "value": 0.8322368421052632,
+        "se": 0.015153745018055467,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.0592759501201788,
+        "se": 0.00888199821541421,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.40151529605681696,
+        "se": 0.014261151588336584,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 100,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 1,
+      "medianMinutes": 11.179389967238066,
+      "v1": {
+        "value": 0.8042763157894737,
+        "se": 0.016090611211526454,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.05473950306977712,
+        "se": 0.00956156420321058,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.43098957030367924,
+        "se": 0.01528169035826299,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 150,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.2,
+      "medianMinutes": 10.319287711296965,
+      "v1": {
+        "value": 0.8421052631578947,
+        "se": 0.014788197024974118,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.03896944405511622,
+        "se": 0.007634629123380225,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3435628817425484,
+        "se": 0.012393856012351384,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 150,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.6,
+      "medianMinutes": 10.05542912898736,
+      "v1": {
+        "value": 0.8355263157894737,
+        "se": 0.015034067203045712,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.05567807561246032,
+        "se": 0.008377278162241817,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3786653511078704,
+        "se": 0.012565320485385213,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 150,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 1,
+      "medianMinutes": 11.874363344461417,
+      "v1": {
+        "value": 0.8157894736842105,
+        "se": 0.01572151812291758,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.06071704166478734,
+        "se": 0.009435979382503738,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.4262310819915502,
+        "se": 0.015290229679968197,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 200,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.2,
+      "medianMinutes": 11.126474315596724,
+      "v1": {
+        "value": 0.8421052631578947,
+        "se": 0.014788197024974118,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.039073284029137866,
+        "se": 0.007629261617981696,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3433362514550475,
+        "se": 0.012439208834191183,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 200,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.6,
+      "medianMinutes": 11.858516599852134,
+      "v1": {
+        "value": 0.8421052631578947,
+        "se": 0.014788197024974118,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.05306446988766216,
+        "se": 0.008160187517406449,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3686822072498365,
+        "se": 0.011843203642311815,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 200,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 1,
+      "medianMinutes": 12.128178842747545,
+      "v1": {
+        "value": 0.8223684210526315,
+        "se": 0.015500350224610444,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.06537089972861092,
+        "se": 0.009330308878852443,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.42225066893628316,
+        "se": 0.014699383115940687,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 400,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.2,
+      "medianMinutes": 14.500677531025723,
+      "v1": {
+        "value": 0.84375,
+        "se": 0.01472533271337992,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.04098892693201992,
+        "se": 0.0077853288418409635,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3504884750417115,
+        "se": 0.01446710489602596,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 400,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 0.6,
+      "medianMinutes": 14.954267828983223,
+      "v1": {
+        "value": 0.837171052631579,
+        "se": 0.014973423894922228,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.050395256167228474,
+        "se": 0.007891776733766719,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.35642345845270673,
+        "se": 0.012058736136593192,
+        "n": 2000
+      }
+    },
+    {
+      "clockMs": 400,
+      "preyTime": "held at 1.255 s",
+      "tauAdapt": 1,
+      "medianMinutes": 15.530206761709456,
+      "v1": {
+        "value": 0.8322368421052632,
+        "se": 0.015153745018055467,
+        "n": 608
+      },
+      "biasTowardCurrent": {
+        "value": -0.06071137995374556,
+        "se": 0.008758321871554805,
+        "n": 2000
+      },
+      "rmse": {
+        "value": 0.3962645170405659,
+        "se": 0.01327121705975832,
+        "n": 2000
+      }
+    }
+  ]
+}

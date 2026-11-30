@@ -15,8 +15,11 @@ describe('seeded PRNG', () => {
   })
 
   it('matches xoshiro128** reference output for state [1, 2, 3, 4]', () => {
-    // First three values derived by hand from the algorithm (result = rotl(s1 * 5, 7) * 9):
-    // 11520, 0, 5927040. The full vector is the published reference (rand_xoshiro test vector).
+    // All ten values checked against the published reference vector: rand_xoshiro,
+    // src/xoshiro128starstar.rs, test `reference` (seed bytes [1,0,0,0, 2,0,0,0, 3,0,0,0, 4,0,0,0],
+    // i.e. state [1, 2, 3, 4]; values "produced with the reference implementation (v1.1)"),
+    // github.com/rust-random/rngs at commit aeaa3f312f915fdf72f0d43af6a84197b079bf81, read 2026-11-30.
+    // The first three also follow by hand from result = rotl(s1 * 5, 7) * 9: 11520, 0, 5927040.
     const r = Rng.fromState(1, 2, 3, 4)
     const out = Array.from({ length: 10 }, () => r.nextUint32())
     expect(out).toEqual([11520, 0, 5927040, 70819200, 2031721883, 1637235492, 1287239034, 3734860849, 3729100597, 4258142804])

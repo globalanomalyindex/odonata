@@ -1,0 +1,532 @@
+{
+  "seed": 1,
+  "part": "st7",
+  "script": "packages/analysis/scripts/experiments.ts",
+  "selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "specV1Selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "adoptedEqualsSpecV1": true,
+  "st7": {
+    "rows": [
+      {
+        "tauAdapt": 0.2,
+        "design": "5/3 with 35 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.33095561172608134,
+          "se": 0.017259379755796583,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.662,
+          "se": 0.014958475858188226,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.05173815526969933,
+          "se": 0.010342230995497899,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.883,
+          "se": 0.010164201887015036,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.0034165855784406922,
+          "se": 0.013069604997166246,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.2,
+        "design": "15/9 with 27 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.32575302201905054,
+          "se": 0.016339779236381462,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.655,
+          "se": 0.015032464867745409,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.0367387754702246,
+          "se": 0.010240613453079257,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.884,
+          "se": 0.010126401137620413,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": 0,
+          "se": 0,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.2,
+        "design": "30/18 with 15 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.4471347530723714,
+          "se": 0.02189502809872072,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.544,
+          "se": 0.01575004761897563,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.030476580028188552,
+          "se": 0.014113818241008203,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.902,
+          "se": 0.009401914698613255,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.09381445605054628,
+          "se": 0.02036859112692999,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.4,
+        "design": "5/3 with 35 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.35014459190974745,
+          "se": 0.018395862589964843,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.648,
+          "se": 0.015102847413650183,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.06504901252490794,
+          "se": 0.010885235393079043,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.9,
+          "se": 0.009486832980505136,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.0037898739858501676,
+          "se": 0.014997734792776572,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.4,
+        "design": "15/9 with 27 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.34469023957430733,
+          "se": 0.01771292027266808,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.651,
+          "se": 0.01507312177354114,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.0473134201818726,
+          "se": 0.010802291007906908,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.891,
+          "se": 0.009854897259738428,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": 0,
+          "se": 0,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.4,
+        "design": "30/18 with 15 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.4474827148610058,
+          "se": 0.021314206128991296,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.54,
+          "se": 0.015760710643876435,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.029345162682726526,
+          "se": 0.014127250997531256,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.902,
+          "se": 0.009401914698613255,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.08142941884158282,
+          "se": 0.020351233331564304,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.6,
+        "design": "5/3 with 35 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.3578871910376549,
+          "se": 0.018119719359732105,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.637,
+          "se": 0.015206281596761254,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.07087427316068995,
+          "se": 0.011098795528116623,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.917,
+          "se": 0.008724161850859943,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.00015253336106468393,
+          "se": 0.014703869474476222,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.6,
+        "design": "15/9 with 27 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.3576740249833055,
+          "se": 0.0176429965943386,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.64,
+          "se": 0.015178932768808221,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.05429439492812471,
+          "se": 0.011185165835243956,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.906,
+          "se": 0.009228434320078352,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": 0,
+          "se": 0,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.6,
+        "design": "30/18 with 15 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.46420691598866415,
+          "se": 0.023393996013144545,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.532,
+          "se": 0.01577897335063343,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.033771123058697894,
+          "se": 0.014647939590034315,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.909,
+          "se": 0.009094998625618366,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.08755735270394882,
+          "se": 0.0226078996313692,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.8,
+        "design": "5/3 with 35 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.3779939339162514,
+          "se": 0.018805718441350015,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.617,
+          "se": 0.015372410351015223,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.06936991546404477,
+          "se": 0.011756080738934006,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.929,
+          "se": 0.008121514637061239,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": 0.00405207357645411,
+          "se": 0.016112767490397382,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.8,
+        "design": "15/9 with 27 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.383316432799244,
+          "se": 0.017671587276610824,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.608,
+          "se": 0.015438134602341048,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.05916791453217553,
+          "se": 0.01198224602333029,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.915,
+          "se": 0.008819013550278736,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": 0,
+          "se": 0,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 0.8,
+        "design": "30/18 with 15 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.48809276030873866,
+          "se": 0.02731358240099261,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.506,
+          "se": 0.015810249839898167,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.03573885453817671,
+          "se": 0.015401119161071257,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.908,
+          "se": 0.009139803061335619,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.09130305501186634,
+          "se": 0.027676986831604015,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 1,
+        "design": "5/3 with 35 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.4255703388366554,
+          "se": 0.02381166842639643,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.608,
+          "se": 0.015438134602341048,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.0754619472025436,
+          "se": 0.013251082937668416,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.934,
+          "se": 0.007851369307324675,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.011425239719634063,
+          "se": 0.020879738413512393,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 1,
+        "design": "15/9 with 27 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.41192823838371595,
+          "se": 0.020714651784480162,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.596,
+          "se": 0.015517216245190372,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.06136849724540219,
+          "se": 0.01288739174502514,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.924,
+          "se": 0.008379976133617564,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": 0,
+          "se": 0,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      },
+      {
+        "tauAdapt": 1,
+        "design": "30/18 with 15 scored",
+        "preyPerGeneration": 330,
+        "rmse": {
+          "value": 0.5082437996386345,
+          "se": 0.025191529208542972,
+          "n": 1000
+        },
+        "within15All": {
+          "value": 0.505,
+          "se": 0.01581059771166163,
+          "n": 1000
+        },
+        "bias": {
+          "value": -0.03933937688448906,
+          "se": 0.016031880566295037,
+          "n": 1000
+        },
+        "coverageAll": {
+          "value": 0.911,
+          "se": 0.009004387819280108,
+          "n": 1000
+        },
+        "mseGapVsBaseline": {
+          "value": -0.0886268862932051,
+          "se": 0.027185599385307152,
+          "n": 1000
+        },
+        "winsBy2Se": false
+      }
+    ],
+    "wins": {
+      "5/3 with 35 scored": 0,
+      "15/9 with 27 scored": 0,
+      "30/18 with 15 scored": 0
+    },
+    "adopted": null,
+    "rule": "Change the Warm-up only if an alternative wins by more than 2 SE (paired MSE gap at Generation 4) at three or more of the five time constants."
+  }
+}

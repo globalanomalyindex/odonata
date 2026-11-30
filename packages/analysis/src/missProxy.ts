@@ -1,5 +1,5 @@
 /**
- * Level 0 proxy for helper-2 request 5: what happens after a Miss.
+ * Level 0 proxy for what happens after a Miss (R9; ST-9).
  *
  * This is NOT Level 1. There is no Niche and no mechanistic aiming. Each Prey
  * is an encounter with a Strike-level model whose two Candidate-dependent
@@ -8,14 +8,17 @@
  *     d = x - x_ref octaves (more Counts per 360: slower);
  *   - probability that a Strike is a Capture, logistic in d with slope gamma
  *     (more Counts per 360: more precise).
- * Prey life is K = 13 latencies; gaps between Prey are 2-4 latencies on the
- * session clock only (memo 2.4).
+ * Prey life is the Cycle number K = 14.7 latencies (spec 2.1); gaps between
+ * Prey are 2-4 latencies on the session clock only.
  *
- * Miss rules compared (memo 2.4 "Miss lockout P", draft "Fitness clock" text):
+ * Miss rules compared (spec section 5 chooses 'staysFull'):
  *   - 'stays': the Prey stays, the Strike is locked for P latencies while the
- *     Prey's clock continues; the next Strike comes after the later of the lockout
+ *     Prey's clock continues; the next Strike comes after the later of the Lockout
  *     and a re-aim time (Gamma(4), mean a0 * 2^(beta d) / 2); the Prey leaves
- *     uncaptured at its life.
+ *     uncaptured at its life, and Lockout still unserved then is not charged.
+ *   - 'staysFull': as 'stays', but the Lockout is always served in full: Lockout
+ *     still unserved when the Prey leaves is added to the Fitness clock (spec 2.1
+ *     generator rule 7).
  *   - 'leaves': the Prey leaves at the Miss; the Fitness clock is charged the
  *     time to the Miss plus a fixed P latencies (ADR-0005's fixed penalty).
  *
@@ -28,7 +31,7 @@
 import { createRng, type Rng } from './rng.ts'
 import { TIMING } from './simulatedPlayer.ts'
 
-export type MissRule = 'stays' | 'leaves'
+export type MissRule = 'stays' | 'staysFull' | 'leaves'
 
 export interface StrikeModel {
   /** Mean time to the first Strike at d = 0, seconds. */
@@ -41,7 +44,8 @@ export interface StrikeModel {
   gamma: number
 }
 
-export const LIFE_LATENCIES = 13
+/** Cycle number K (spec 2.1): Prey lifetime in latencies. */
+export const LIFE_LATENCIES = 14.7
 
 export interface EncounterResult {
   capture: 0 | 1
@@ -64,13 +68,19 @@ export function encounter(m: StrikeModel, d: number, rule: MissRule, lockout: nu
   const gap = TIMING.latency * rng.between(2, 4)
   let t = (rng.gamma(4) * meanA) / 4
   let misses = 0
+  // End of the Lockout from the latest Miss (0: none yet).
+  let lockoutEnd = 0
   for (;;) {
-    if (t > life) return { capture: 0, clock: life, session: life + gap, misses }
+    if (t > life) {
+      const clock = rule === 'staysFull' ? Math.max(life, lockoutEnd) : life
+      return { capture: 0, clock, session: clock + gap, misses }
+    }
     if (rng.uniform() < q) return { capture: 1, clock: t, session: t + gap, misses }
     misses++
     const lock = lockout * TIMING.latency
     if (rule === 'leaves') return { capture: 0, clock: t + lock, session: t + lock + gap, misses }
     const reaim = (rng.gamma(4) * meanA * 0.5) / 4
+    lockoutEnd = t + lock
     t += Math.max(lock, reaim)
   }
 }
@@ -133,7 +143,8 @@ export interface DiscriminabilityResult {
  * measure the peak and +-1 octave with `measurePrey` Prey each.
  */
 export function discriminability(m: StrikeModel, rule: MissRule, lockout: number, seed: number, gridPrey = 4000, measurePrey = 40000): DiscriminabilityResult {
-  const rng = createRng(seed, lockout * 10, rule === 'stays' ? 1 : 2)
+  // 'stays' and 'staysFull' draw identically, so they share a stream (a paired comparison).
+  const rng = createRng(seed, lockout * 10, rule === 'leaves' ? 2 : 1)
   const ds: number[] = []
   for (let i = -20; i <= 20; i++) ds.push(i / 10)
   const ys = ds.map((d) => candidateStats(m, d, rule, lockout, gridPrey, rng).logF)

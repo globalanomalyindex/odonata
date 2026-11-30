@@ -1,10 +1,11 @@
 /**
- * The two designs memo 1 rejected, built only so request 3 can compare all
+ * Our baseline implementations of the two designs the algorithm memo rejected,
+ * built only so the V13 comparison can set all
  * three on one population with the same seeds. They are experiment code, not
  * Selection; nothing in the app imports them.
  *
- * Design 1, tournament: fixed log grid of 8 Candidates 0.5 octave apart
- * centred on the habitual value; each Generation the survivors are paired with
+ * Design 1, our tournament baseline: fixed log grid of 8 Candidates 0.5 octave apart
+ * centred on the Current sensitivity; each Generation the survivors are paired with
  * their neighbour and the pair member with the higher mean log Fitness in that
  * Generation survives (8 -> 4 -> 2 -> 1). From Generation 4 on, the champion
  * and the last finalist are replayed head to head, the leader decided by their
@@ -12,18 +13,18 @@
  * half a grid step either side. Visits per Generation: 8, split evenly, in a
  * random order (memo 1: "order is arbitrary").
  *
- * Design 2, Bayesian optimisation: Gaussian-process model of log Fitness
+ * Design 2, our GP + expected-improvement baseline: Gaussian-process model of log Fitness
  * (squared-exponential kernel plus a constant and a shared per-Generation
  * level), hyperparameters refitted by marginal likelihood on a small grid at
  * the start of each Generation, each next Candidate chosen by expected
- * improvement on a 0.05-octave grid over habitual +- 1.75 octaves. Ideal
+ * improvement on a 0.05-octave grid over the Current sensitivity +- 1.75 Octaves. Ideal
  * sensitivity: maximiser of the posterior mean. Ideal range: central 90% of
  * the maximiser over 300 joint posterior draws (memo 1: "posterior interval of
  * the maximiser").
  */
 import { createRng, type Rng } from './rng.ts'
 import { DEFAULT_SELECTION, fitnessFromPrey, warmupSchedule, type SelectionConfig } from './selection.ts'
-import { fitnessRatio, playVisit, startSession, trueRangeLoss, type Level0Player } from './simulatedPlayer.ts'
+import { currentPeakedness, fitnessRatio, playVisit, startSession, trueRangeLoss, type Level0Player } from './simulatedPlayer.ts'
 import { cholesky, choleskySolve, normalCdf, quantile } from './stats.ts'
 import type { GenerationOutcome, PlayerOutcome } from './experiment.ts'
 
@@ -36,13 +37,14 @@ interface SimpleVisit {
 
 function outcomeRow(p: Level0Player, g: number, xHat: number, lo: number, hi: number, minutes: number): GenerationOutcome {
   const flat = Number.isNaN(p.ideal)
+  const covered = flat ? null : lo <= p.ideal && p.ideal <= hi
   return {
-    generation: g, xHat, lo, hi, bounded: true,
-    covered: flat ? null : lo <= p.ideal && p.ideal <= hi,
+    generation: g, ideal: p.ideal, xHat, lo, hi, bounded: true, covered, reportedLo: lo, reportedHi: hi, reportedCovered: covered,
     error: flat ? NaN : xHat - p.ideal,
     fitnessRatio: fitnessRatio(p, xHat),
-    status: 'CONTINUE', lackOfFitFlag: false, lackOfFitShapeP: NaN, lackOfFitDispersionP: NaN,
-    flatLossBound: NaN, trueRangeLoss: trueRangeLoss(p, lo, hi), vertexSe: NaN, minutes,
+    status: 'PROVISIONAL', lackOfFitFlag: false, lackOfFitShapeRejects: false, lackOfFitDispersionRejects: false,
+    a: NaN, vaa: NaN, b: NaN, vbb: NaN, df: NaN, tCrit: NaN, tFlat: NaN, peakednessUpper: NaN,
+    trueRangeLoss: trueRangeLoss(p, lo, hi), vertexSe: NaN, minutes,
   }
 }
 
@@ -63,15 +65,15 @@ function playSequence(p: Level0Player, xs: number[], rng: Rng, adaptedTo: number
 }
 
 // ---------------------------------------------------------------------------
-// Design 1: tournament
+// Design 1: our tournament baseline
 
 export function simulateTournament(p: Level0Player, seed: number, generations: number, config: SelectionConfig = DEFAULT_SELECTION): PlayerOutcome {
   const step = 0.5
-  let survivors = [-1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75].map((d) => p.habitual + d)
+  let survivors = [-1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75].map((d) => p.currentSensitivity + d)
   let finalists: number[] = []
   const all: SimpleVisit[] = []
   const rows: GenerationOutcome[] = []
-  let leader = p.habitual
+  let leader = p.currentSensitivity
   for (let g = 1; g <= generations; g++) {
     const selRng = createRng(seed, p.id, g, 1)
     const playRng = createRng(seed, p.id, g, 2)
@@ -80,7 +82,7 @@ export function simulateTournament(p: Level0Player, seed: number, generations: n
     const xs: number[] = []
     for (const x of field) for (let k = 0; k < per; k++) xs.push(x)
     selRng.shuffle(xs)
-    const { visits, minutes } = playSequence(p, xs, playRng, p.habitual, g, config)
+    const { visits, minutes } = playSequence(p, xs, playRng, p.currentSensitivity, g, config)
     all.push(...visits)
     const meanAt = (x: number, gens: (g: number) => boolean) => {
       const vs = all.filter((v) => v.x === x && gens(v.generation))
@@ -111,7 +113,7 @@ export function simulateTournament(p: Level0Player, seed: number, generations: n
     const hi = Math.max(...survivors) + step / 2
     rows.push(outcomeRow(p, g, leader, lo, hi, minutes))
   }
-  return { id: p.id, stratum: p.stratum, c: p.c, ideal: p.ideal, habitual: p.habitual, tauAdapt: p.tauAdapt, generations: rows }
+  return { id: p.id, stratum: p.stratum, c: p.c, cCurrent: currentPeakedness(p), ideal: p.ideal, currentSensitivity: p.currentSensitivity, tauAdapt: p.tauAdapt, generations: rows }
 }
 
 function genCentre(all: SimpleVisit[], g: number): number {
@@ -124,7 +126,7 @@ function mean(xs: number[]): number {
 }
 
 // ---------------------------------------------------------------------------
-// Design 2: Gaussian-process Bayesian optimisation
+// Design 2: our GP + expected-improvement baseline
 
 interface GpHyper {
   sf: number
@@ -263,8 +265,8 @@ function maximiserInterval(fit: GpFit, xs: number[], rng: Rng, draws: number, le
 }
 
 export function simulateBayesOpt(p: Level0Player, seed: number, generations: number, config: SelectionConfig = DEFAULT_SELECTION): PlayerOutcome {
-  const xs = grid(p.habitual, GP_GRID_HALF, 0.05)
-  const coarse = grid(p.habitual, GP_GRID_HALF, 0.1)
+  const xs = grid(p.currentSensitivity, GP_GRID_HALF, 0.05)
+  const coarse = grid(p.currentSensitivity, GP_GRID_HALF, 0.1)
   const data: SimpleVisit[] = []
   const rows: GenerationOutcome[] = []
   let h: GpHyper = { sf: 0.2, ell: 1 }
@@ -272,10 +274,10 @@ export function simulateBayesOpt(p: Level0Player, seed: number, generations: num
     const selRng = createRng(seed, p.id, g, 1)
     const playRng = createRng(seed, p.id, g, 2)
     if (data.length >= 4) h = chooseHyper(data)
-    const session = startSession(p, p.habitual, playRng)
+    const session = startSession(p, p.currentSensitivity, playRng)
     const seen = new Set<number>()
     for (let i = 0; i < 2 * config.candidatesPerGeneration; i++) {
-      let x = p.habitual
+      let x = p.currentSensitivity
       if (data.length > 0) {
         const fit = gpFit(data, h)
         if (fit !== null) {
@@ -294,14 +296,14 @@ export function simulateBayesOpt(p: Level0Player, seed: number, generations: num
           }
         }
       }
-      const warm = (i === 0 ? config.leadPrey : 0) + (seen.has(x) ? config.warmupReturn : config.warmupOutward)
+      const warm = (i === 0 ? config.warmupFirstVisitExtra : 0) + (seen.has(x) ? config.warmupReturn : config.warmupOutward)
       seen.add(x)
       const played = playVisit(p, session, x, warm, config.scoredPrey, playRng)
       const f = fitnessFromPrey(played.captures, played.times)
       data.push({ generation: g, x, logF: f.logF, variance: f.variance })
     }
     const fit = gpFit(data, h)
-    let xHat = p.habitual
+    let xHat = p.currentSensitivity
     let range: [number, number] = [xs[0] as number, xs[xs.length - 1] as number]
     if (fit !== null) {
       let best = -Infinity
@@ -316,5 +318,5 @@ export function simulateBayesOpt(p: Level0Player, seed: number, generations: num
     }
     rows.push(outcomeRow(p, g, xHat, range[0], range[1], session.time))
   }
-  return { id: p.id, stratum: p.stratum, c: p.c, ideal: p.ideal, habitual: p.habitual, tauAdapt: p.tauAdapt, generations: rows }
+  return { id: p.id, stratum: p.stratum, c: p.c, cCurrent: currentPeakedness(p), ideal: p.ideal, currentSensitivity: p.currentSensitivity, tauAdapt: p.tauAdapt, generations: rows }
 }

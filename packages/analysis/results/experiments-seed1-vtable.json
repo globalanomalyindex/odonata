@@ -1,0 +1,1367 @@
+{
+  "seed": 1,
+  "part": "vtable",
+  "script": "packages/analysis/scripts/experiments.ts",
+  "selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "dispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0.03,
+    "confirmedRangeGamma": null,
+    "coarseFirstGeneration": {
+      "candidates": 5,
+      "halfWidth": 2,
+      "pooled": false
+    }
+  },
+  "specV1Selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null,
+    "coarseFirstGeneration": null
+  },
+  "adoptedEqualsSpecV1": false,
+  "designs": [
+    {
+      "design": "Design 1: our tournament baseline",
+      "rmse": {
+        "value": 0.652384139637846,
+        "se": 0.016395063958703104,
+        "n": 1000
+      },
+      "medianAbsError": 0.41158448611658205,
+      "within15All": {
+        "value": 0.242,
+        "se": 0.013543854695026818,
+        "n": 1000
+      },
+      "within15Peaked": {
+        "value": 0.3,
+        "se": 0.026027280972831367,
+        "n": 310
+      },
+      "within25All": {
+        "value": 0.401,
+        "se": 0.015498354751392161,
+        "n": 1000
+      },
+      "coverageAll": {
+        "value": 0.306,
+        "se": 0.0145727142289966,
+        "n": 1000
+      },
+      "coveragePeaked": {
+        "value": 0.3580645161290323,
+        "se": 0.027229864914921718,
+        "n": 310
+      },
+      "medianWidth": {
+        "value": 0.5,
+        "se": 0,
+        "n": 1000
+      },
+      "fitnessWithin2": {
+        "value": 0.474,
+        "se": 0.01578999683343857,
+        "n": 1000
+      }
+    },
+    {
+      "design": "Design 2: our GP + expected-improvement baseline",
+      "rmse": {
+        "value": 0.9265282154300813,
+        "se": 0.024695551643161957,
+        "n": 1000
+      },
+      "medianAbsError": 0.36702826734950555,
+      "within15All": {
+        "value": 0.313,
+        "se": 0.014663935351739656,
+        "n": 1000
+      },
+      "within15Peaked": {
+        "value": 0.3774193548387097,
+        "se": 0.02753144744046763,
+        "n": 310
+      },
+      "within25All": {
+        "value": 0.453,
+        "se": 0.015741378592740853,
+        "n": 1000
+      },
+      "coverageAll": {
+        "value": 0.668,
+        "se": 0.014892145580808697,
+        "n": 1000
+      },
+      "coveragePeaked": {
+        "value": 0.7387096774193549,
+        "se": 0.024952709459602068,
+        "n": 310
+      },
+      "medianWidth": {
+        "value": 1.0050000000000008,
+        "se": 0.059660070093554174,
+        "n": 1000
+      },
+      "fitnessWithin2": {
+        "value": 0.494,
+        "se": 0.015810249839898167,
+        "n": 1000
+      }
+    },
+    {
+      "design": "Design 3: Selection (Sweep + pooled quadratic + Fieller set)",
+      "rmse": {
+        "value": 0.4535593093566883,
+        "se": 0.02030697622862414,
+        "n": 1000
+      },
+      "medianAbsError": 0.17929361741578287,
+      "within15All": {
+        "value": 0.549,
+        "se": 0.01573527883451704,
+        "n": 1000
+      },
+      "within15Peaked": {
+        "value": 0.8032258064516129,
+        "se": 0.022579901875681034,
+        "n": 310
+      },
+      "within25All": {
+        "value": 0.705,
+        "se": 0.01442133835675455,
+        "n": 1000
+      },
+      "coverageAll": {
+        "value": 0.889,
+        "se": 0.00993373041711924,
+        "n": 1000
+      },
+      "coveragePeaked": {
+        "value": 0.8354838709677419,
+        "se": 0.02105680277177315,
+        "n": 310
+      },
+      "medianWidth": {
+        "value": 1.3384535952382723,
+        "se": 0.06831584993037099,
+        "n": 1000
+      },
+      "fitnessWithin2": {
+        "value": 0.811,
+        "se": 0.012380589646701,
+        "n": 1000
+      }
+    }
+  ],
+  "vTable": [
+    {
+      "id": "V1",
+      "criterion": "Within 15% of the known peak, peaked stratum (c >= 0.15), after 4 Generations",
+      "passMark": ">= 75%",
+      "reference": "81.3 ± 1.4% (c >= 0.12)",
+      "value": {
+        "value": 0.7927631578947368,
+        "se": 0.016438168306381243,
+        "n": 608
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V1b",
+      "criterion": "Within 15%, every Player at c = 0.15, after 4 Generations",
+      "passMark": ">= 75%",
+      "reference": "76.2 ± 1.3%",
+      "value": {
+        "value": 0.703,
+        "se": 0.010217411609600545,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": false
+    },
+    {
+      "id": "V2",
+      "criterion": "Within 25%, whole population, after 4 Generations",
+      "passMark": ">= 75%",
+      "reference": "78.3 ± 0.9%",
+      "value": {
+        "value": 0.6975,
+        "se": 0.010271167168340705,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": false
+    },
+    {
+      "id": "V3",
+      "criterion": "Fitness at the result within 2% of peak Fitness, whole population, after 4 Generations",
+      "passMark": ">= 85%",
+      "reference": "87.7 ± 0.7%",
+      "value": {
+        "value": 0.8045,
+        "se": 0.008867912663079175,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": false
+    },
+    {
+      "id": "V4a g2 overall",
+      "criterion": "Coverage of the Ideal range, Generation 2, overall",
+      "passMark": "85-95%",
+      "reference": "91.1%",
+      "value": {
+        "value": 0.82,
+        "se": 0.008590692637965813,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": false
+    },
+    {
+      "id": "V4a g2 peaked",
+      "criterion": "Coverage, Generation 2, peaked stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.930921052631579,
+        "se": 0.010284365241434697,
+        "n": 608
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g2 middle",
+      "criterion": "Coverage, Generation 2, middle stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.8335467349551856,
+        "se": 0.013328633296700736,
+        "n": 781
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g2 flat",
+      "criterion": "Coverage, Generation 2, flat stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.6923076923076923,
+        "se": 0.018671847555293882,
+        "n": 611
+      },
+      "unit": "pct",
+      "pass": false
+    },
+    {
+      "id": "V4a g3 overall",
+      "criterion": "Coverage of the Ideal range, Generation 3, overall",
+      "passMark": "85-95%",
+      "reference": "89.5%",
+      "value": {
+        "value": 0.9065,
+        "se": 0.006509905913298595,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g3 peaked",
+      "criterion": "Coverage, Generation 3, peaked stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.90625,
+        "se": 0.011821099104823232,
+        "n": 608
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g3 middle",
+      "criterion": "Coverage, Generation 3, middle stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.9372599231754162,
+        "se": 0.008677148494652188,
+        "n": 781
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g3 flat",
+      "criterion": "Coverage, Generation 3, flat stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.867430441898527,
+        "se": 0.013718879101708284,
+        "n": 611
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g4 overall",
+      "criterion": "Coverage of the Ideal range, Generation 4, overall",
+      "passMark": "85-95%",
+      "reference": "88.1%",
+      "value": {
+        "value": 0.898,
+        "se": 0.006767421961131136,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g4 peaked",
+      "criterion": "Coverage, Generation 4, peaked stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.8470394736842105,
+        "se": 0.014597877667987107,
+        "n": 608
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g4 middle",
+      "criterion": "Coverage, Generation 4, middle stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.9436619718309859,
+        "se": 0.008250561983811085,
+        "n": 781
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g4 flat",
+      "criterion": "Coverage, Generation 4, flat stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.8903436988543372,
+        "se": 0.012640813847916084,
+        "n": 611
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g5 overall",
+      "criterion": "Coverage of the Ideal range, Generation 5, overall",
+      "passMark": "85-95%",
+      "reference": "87.0%",
+      "value": {
+        "value": 0.894,
+        "se": 0.006883458433084346,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g5 peaked",
+      "criterion": "Coverage, Generation 5, peaked stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.8453947368421053,
+        "se": 0.014661895417706333,
+        "n": 608
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g5 middle",
+      "criterion": "Coverage, Generation 5, middle stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.9295774647887324,
+        "se": 0.009155311056706469,
+        "n": 781
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g5 flat",
+      "criterion": "Coverage, Generation 5, flat stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.8968903436988543,
+        "se": 0.012302651975400746,
+        "n": 611
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g6 overall",
+      "criterion": "Coverage of the Ideal range, Generation 6, overall",
+      "passMark": "85-95%",
+      "reference": "87.0%",
+      "value": {
+        "value": 0.8885,
+        "se": 0.00703803061942757,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g6 peaked",
+      "criterion": "Coverage, Generation 6, peaked stratum",
+      "passMark": ">= 80%",
+      "reference": "81.0 ± 1.4% (c >= 0.12)",
+      "value": {
+        "value": 0.8207236842105263,
+        "se": 0.015556366017225418,
+        "n": 608
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g6 middle",
+      "criterion": "Coverage, Generation 6, middle stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.9270166453265045,
+        "se": 0.00930743817576955,
+        "n": 781
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4a g6 flat",
+      "criterion": "Coverage, Generation 6, flat stratum",
+      "passMark": ">= 80%",
+      "reference": "-",
+      "value": {
+        "value": 0.9067103109656302,
+        "se": 0.011766044723514583,
+        "n": 611
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4b overall",
+      "criterion": "Coverage of the reported range at the stopping Generation, overall",
+      "passMark": "85-95%",
+      "reference": "87.2 ± 0.7%",
+      "value": {
+        "value": 0.9135,
+        "se": 0.006285608562422576,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V4b CONFIRMED",
+      "criterion": "Coverage of the reported range at the stopping Generation, among CONFIRMED",
+      "passMark": ">= 85%",
+      "reference": "80.5 ± 1.3% (fails)",
+      "value": {
+        "value": 0.8722627737226277,
+        "se": 0.011642506821366543,
+        "n": 822
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V5a",
+      "criterion": "Median Ideal range width, peaked stratum, after 4 Generations (Octaves)",
+      "passMark": "<= 0.6",
+      "reference": "0.477 ± 0.015 (c >= 0.12)",
+      "value": {
+        "value": 0.5557913499472136,
+        "se": 0.022351755942265242,
+        "n": 608
+      },
+      "unit": "oct",
+      "pass": true
+    },
+    {
+      "id": "V5b",
+      "criterion": "Median width, flat stratum, after 4 Generations (Octaves)",
+      "passMark": ">= 1.5",
+      "reference": "2.359 ± 0.048",
+      "value": {
+        "value": 2.6421766583822954,
+        "se": 0.07052146353833388,
+        "n": 611
+      },
+      "unit": "oct",
+      "pass": true
+    },
+    {
+      "id": "V5c",
+      "criterion": "Overall median width from Generation 2 on never increases (G1..G8: 4.000, 2.000, 2.060, 1.389, 1.161, 0.971, 0.904, 0.839)",
+      "passMark": "never increases",
+      "reference": "held",
+      "value": {
+        "value": 0,
+        "se": 0,
+        "n": 2000
+      },
+      "unit": "flag",
+      "pass": false
+    },
+    {
+      "id": "V6 (15%)",
+      "criterion": "Among results CONFIRMED by Generation 5, within 15%",
+      "passMark": ">= 75%",
+      "reference": "80.1 ± 1.4%",
+      "value": {
+        "value": 0.788135593220339,
+        "se": 0.016823000796405797,
+        "n": 590
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V6 (25%)",
+      "criterion": "Among results CONFIRMED by Generation 5, within 25%",
+      "passMark": ">= 90%",
+      "reference": "94.5 ± 0.8%",
+      "value": {
+        "value": 0.9271186440677966,
+        "se": 0.010701628570003572,
+        "n": 590
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V7",
+      "criterion": "CONFIRMED on exactly flat Fitness by Generation 6",
+      "passMark": "<= 5%",
+      "reference": "2.0 ± 0.3%",
+      "value": {
+        "value": 0.015,
+        "se": 0.0027179955849853765,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V8",
+      "criterion": "Mean signed error along the direction of the Current sensitivity, time constant <= 0.5 min, after 4 Generations (Octaves)",
+      "passMark": "|.| <= 0.05",
+      "reference": "-0.044 ± 0.011",
+      "value": {
+        "value": -0.07812191705051236,
+        "se": 0.012915106762462622,
+        "n": 1150
+      },
+      "unit": "oct",
+      "pass": false
+    },
+    {
+      "id": "V9 (Level 0 proxy)",
+      "criterion": "Doubling every Counts per 360 of the Simulated player (+1 Octave) moves the result by exactly +1 Octave, same seed (max deviation, Octaves)",
+      "passMark": "exact",
+      "reference": "deviation 0",
+      "value": {
+        "value": 3.730349362740526e-14,
+        "se": 0,
+        "n": 0
+      },
+      "unit": "oct",
+      "pass": true
+    },
+    {
+      "id": "V10",
+      "criterion": "V1-V4 on the mechanistic model",
+      "passMark": "marks lowered by 5 points",
+      "reference": "not executed",
+      "value": {
+        "value": null,
+        "se": null,
+        "n": 0
+      },
+      "unit": "pct",
+      "pass": null
+    },
+    {
+      "id": "V11",
+      "criterion": "FLAT_TOP by Generation 8 among Players with c >= 0.15",
+      "passMark": "<= 5%",
+      "reference": "not measured",
+      "value": {
+        "value": 0.003289473684210526,
+        "se": 0.00232218032440031,
+        "n": 608
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V12",
+      "criterion": "FLAT_TOP by Generation 8 on exactly flat Fitness",
+      "passMark": ">= 50%",
+      "reference": "not measured",
+      "value": {
+        "value": 0.7505,
+        "se": 0.009675994780899791,
+        "n": 2000
+      },
+      "unit": "pct",
+      "pass": true
+    },
+    {
+      "id": "V13",
+      "criterion": "RMSE at Generation 4 below our baseline implementations (tournament 0.652, GP + expected improvement 0.927 Octaves; 1000 Players)",
+      "passMark": "lower than both",
+      "reference": "0.342 against 0.652 and 0.927",
+      "value": {
+        "value": 0.4535593093566883,
+        "se": 0.02030697622862414,
+        "n": 1000
+      },
+      "unit": "oct",
+      "pass": true
+    }
+  ],
+  "c36": {
+    "within15AllG4": {
+      "value": 0.5475,
+      "se": 0.011129774256470793,
+      "n": 2000
+    },
+    "within15PeakedG4": {
+      "value": 0.7927631578947368,
+      "se": 0.016438168306381243,
+      "n": 608
+    },
+    "within25AllG4": {
+      "value": 0.6975,
+      "se": 0.010271167168340705,
+      "n": 2000
+    },
+    "coverageAllG4": {
+      "value": 0.898,
+      "se": 0.006767421961131136,
+      "n": 2000
+    },
+    "medianWidthAllG4": {
+      "value": 1.3890907489286022,
+      "se": 0.046870347935376,
+      "n": 2000
+    },
+    "medianWidthPeakedG4": {
+      "value": 0.5557913499472136,
+      "se": 0.022351755942265242,
+      "n": 608
+    },
+    "medianWidthFlatG4": {
+      "value": 2.6421766583822954,
+      "se": 0.07052146353833388,
+      "n": 611
+    },
+    "fitnessWithin2AllG4": {
+      "value": 0.8045,
+      "se": 0.008867912663079175,
+      "n": 2000
+    },
+    "confirmedByG5Peaked": {
+      "value": 0.6842105263157895,
+      "se": 0.018851326300299447,
+      "n": 608
+    },
+    "confirmedByG5All": {
+      "value": 0.295,
+      "se": 0.010197426145846804,
+      "n": 2000
+    },
+    "medianMinutesPerGeneration": {
+      "value": 11.387019071072874,
+      "se": null,
+      "n": 8000
+    }
+  },
+  "fallback": [
+    {
+      "id": "F1",
+      "label": "46 scored Prey per Visit, 4 Generations",
+      "reference": [
+        "89.6%",
+        "70.1%",
+        "84.3%"
+      ],
+      "value": [
+        {
+          "value": 0.8881578947368421,
+          "se": 0.012781916242027055,
+          "n": 608
+        },
+        {
+          "value": 0.632,
+          "se": 0.010783691390242954,
+          "n": 2000
+        },
+        {
+          "value": 0.7905,
+          "se": 0.009099718402236412,
+          "n": 2000
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "label": "8 Generations",
+      "reference": [
+        "88.0%",
+        "70.3%",
+        "84.5%"
+      ],
+      "value": [
+        {
+          "value": 0.8947368421052632,
+          "se": 0.012446122406933121,
+          "n": 608
+        },
+        {
+          "value": 0.6585,
+          "se": 0.010603719866160178,
+          "n": 2000
+        },
+        {
+          "value": 0.811,
+          "se": 0.00875439889427024,
+          "n": 2000
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "label": "4 Generations, Player uses the provisional result between Generations",
+      "reference": [
+        "81.3%",
+        "61.7%",
+        "78.3%"
+      ],
+      "value": [
+        {
+          "value": 0.787828947368421,
+          "se": 0.016580867276257686,
+          "n": 608
+        },
+        {
+          "value": 0.5435,
+          "se": 0.011137947521873139,
+          "n": 2000
+        },
+        {
+          "value": 0.698,
+          "se": 0.010266352809055416,
+          "n": 2000
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "label": "c below 0.06 (flat stratum), after 8 Generations",
+      "reference": [
+        "47.8% (within 15%)",
+        "-",
+        "-"
+      ],
+      "value": [
+        {
+          "value": 0.37643207855973815,
+          "se": 0.019600384477630073,
+          "n": 611
+        },
+        {
+          "value": 0.37643207855973815,
+          "se": 0.019600384477630073,
+          "n": 611
+        },
+        {
+          "value": 0.5564648117839607,
+          "se": 0.020098437173293876,
+          "n": 611
+        }
+      ]
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "peaked (c >= 0.15)",
+      "n": 608,
+      "lofFlagG4": {
+        "value": 0.024671052631578948,
+        "se": 0.0062909699007508086,
+        "n": 608
+      },
+      "lofShapeG4": {
+        "value": 0.04276315789473684,
+        "se": 0.008205268507826984,
+        "n": 608
+      },
+      "lofDispersionG4": {
+        "value": 0.024671052631578948,
+        "se": 0.0062909699007508086,
+        "n": 608
+      },
+      "lofEverByG8": {
+        "value": 0.12006578947368421,
+        "se": 0.013182049925925058,
+        "n": 608
+      },
+      "confirmedByG6": {
+        "value": 0.7894736842105263,
+        "se": 0.01653370690625114,
+        "n": 608
+      },
+      "confirmedWrongByG6": {
+        "value": 0.02631578947368421,
+        "se": 0.006491805145170593,
+        "n": 608
+      },
+      "flatTopByG8": {
+        "value": 0.003289473684210526,
+        "se": 0.00232218032440031,
+        "n": 608
+      },
+      "unresolvedAtG8": {
+        "value": 0.11677631578947369,
+        "se": 0.013024496647771607,
+        "n": 608
+      },
+      "within15G4": {
+        "value": 0.7927631578947368,
+        "se": 0.016438168306381243,
+        "n": 608
+      },
+      "coverageG4": {
+        "value": 0.8470394736842105,
+        "se": 0.014597877667987107,
+        "n": 608
+      }
+    },
+    {
+      "stratum": "middle (0.06-0.15)",
+      "n": 781,
+      "lofFlagG4": {
+        "value": 0.04865556978233035,
+        "se": 0.0076985627565558535,
+        "n": 781
+      },
+      "lofShapeG4": {
+        "value": 0.023047375160051217,
+        "se": 0.005369353170328061,
+        "n": 781
+      },
+      "lofDispersionG4": {
+        "value": 0.04865556978233035,
+        "se": 0.0076985627565558535,
+        "n": 781
+      },
+      "lofEverByG8": {
+        "value": 0.15620998719590268,
+        "se": 0.01299110436786442,
+        "n": 781
+      },
+      "confirmedByG6": {
+        "value": 0.23815620998719592,
+        "se": 0.01524187529973474,
+        "n": 781
+      },
+      "confirmedWrongByG6": {
+        "value": 0.02560819462227913,
+        "se": 0.005652372507946305,
+        "n": 781
+      },
+      "flatTopByG8": {
+        "value": 0.32778489116517284,
+        "se": 0.016796665889548815,
+        "n": 781
+      },
+      "unresolvedAtG8": {
+        "value": 0.36619718309859156,
+        "se": 0.01723888074108013,
+        "n": 781
+      },
+      "within15G4": {
+        "value": 0.5620998719590269,
+        "se": 0.017752877745572986,
+        "n": 781
+      },
+      "coverageG4": {
+        "value": 0.9436619718309859,
+        "se": 0.008250561983811085,
+        "n": 781
+      }
+    },
+    {
+      "stratum": "flat (c < 0.06)",
+      "n": 611,
+      "lofFlagG4": {
+        "value": 0.049099836333878884,
+        "se": 0.008741518443065277,
+        "n": 611
+      },
+      "lofShapeG4": {
+        "value": 0.03273322422258593,
+        "se": 0.007198581449476421,
+        "n": 611
+      },
+      "lofDispersionG4": {
+        "value": 0.049099836333878884,
+        "se": 0.008741518443065277,
+        "n": 611
+      },
+      "lofEverByG8": {
+        "value": 0.14566284779050737,
+        "se": 0.014271461145044401,
+        "n": 611
+      },
+      "confirmedByG6": {
+        "value": 0.06382978723404255,
+        "se": 0.009889367192226363,
+        "n": 611
+      },
+      "confirmedWrongByG6": {
+        "value": 0.027823240589198037,
+        "se": 0.006653587427115378,
+        "n": 611
+      },
+      "flatTopByG8": {
+        "value": 0.7103109656301145,
+        "se": 0.01835142032773983,
+        "n": 611
+      },
+      "unresolvedAtG8": {
+        "value": 0.21112929623567922,
+        "se": 0.016510360607083996,
+        "n": 611
+      },
+      "within15G4": {
+        "value": 0.28477905073649756,
+        "se": 0.018258013643056684,
+        "n": 611
+      },
+      "coverageG4": {
+        "value": 0.8903436988543372,
+        "se": 0.012640813847916084,
+        "n": 611
+      }
+    },
+    {
+      "stratum": "exactly flat (c = 0)",
+      "n": 2000,
+      "lofFlagG4": {
+        "value": 0.0955,
+        "se": 0.006571900410079264,
+        "n": 2000
+      },
+      "lofShapeG4": {
+        "value": 0.0265,
+        "se": 0.0035915003828483716,
+        "n": 2000
+      },
+      "lofDispersionG4": {
+        "value": 0.0955,
+        "se": 0.006571900410079264,
+        "n": 2000
+      },
+      "lofEverByG8": {
+        "value": 0.2235,
+        "se": 0.009315249594079592,
+        "n": 2000
+      },
+      "confirmedByG6": {
+        "value": 0.015,
+        "se": 0.0027179955849853765,
+        "n": 2000
+      },
+      "confirmedWrongByG6": {
+        "value": 0,
+        "se": 0,
+        "n": 2000
+      },
+      "flatTopByG8": {
+        "value": 0.7505,
+        "se": 0.009675994780899791,
+        "n": 2000
+      },
+      "unresolvedAtG8": {
+        "value": 0.2335,
+        "se": 0.009459855971419438,
+        "n": 2000
+      },
+      "within15G4": {
+        "value": null,
+        "se": null,
+        "n": 0
+      },
+      "coverageG4": {
+        "value": null,
+        "se": null,
+        "n": 0
+      }
+    },
+    {
+      "stratum": "two peaks 1.5 Octaves apart",
+      "n": 2000,
+      "lofFlagG4": {
+        "value": 0.0505,
+        "se": 0.00489641450451246,
+        "n": 2000
+      },
+      "lofShapeG4": {
+        "value": 0.04,
+        "se": 0.004381780460041329,
+        "n": 2000
+      },
+      "lofDispersionG4": {
+        "value": 0.0505,
+        "se": 0.00489641450451246,
+        "n": 2000
+      },
+      "lofEverByG8": {
+        "value": 0.156,
+        "se": 0.00811369213120636,
+        "n": 2000
+      },
+      "confirmedByG6": {
+        "value": 0.294,
+        "se": 0.01018734509084678,
+        "n": 2000
+      },
+      "confirmedWrongByG6": {
+        "value": 0.0415,
+        "se": 0.004459694496263169,
+        "n": 2000
+      },
+      "flatTopByG8": {
+        "value": 0.363,
+        "se": 0.010752464833702085,
+        "n": 2000
+      },
+      "unresolvedAtG8": {
+        "value": 0.2745,
+        "se": 0.009978721110442961,
+        "n": 2000
+      },
+      "within15G4": {
+        "value": 0.3995,
+        "se": 0.010952163028370241,
+        "n": 2000
+      },
+      "coverageG4": {
+        "value": 0.793,
+        "se": 0.00905955296910394,
+        "n": 2000
+      }
+    },
+    {
+      "stratum": "5% outlier Visits",
+      "n": 2000,
+      "lofFlagG4": {
+        "value": 0.325,
+        "se": 0.010473180032826705,
+        "n": 2000
+      },
+      "lofShapeG4": {
+        "value": 0.033,
+        "se": 0.003994433626936364,
+        "n": 2000
+      },
+      "lofDispersionG4": {
+        "value": 0.325,
+        "se": 0.010473180032826705,
+        "n": 2000
+      },
+      "lofEverByG8": {
+        "value": 0.688,
+        "se": 0.010359922779634993,
+        "n": 2000
+      },
+      "confirmedByG6": {
+        "value": 0.221,
+        "se": 0.009277903858092086,
+        "n": 2000
+      },
+      "confirmedWrongByG6": {
+        "value": 0.0185,
+        "se": 0.003013117156700018,
+        "n": 2000
+      },
+      "flatTopByG8": {
+        "value": 0.2105,
+        "se": 0.009115639034099584,
+        "n": 2000
+      },
+      "unresolvedAtG8": {
+        "value": 0.524,
+        "se": 0.011167452708652945,
+        "n": 2000
+      },
+      "within15G4": {
+        "value": 0.4755,
+        "se": 0.011166909823223253,
+        "n": 2000
+      },
+      "coverageG4": {
+        "value": 0.894,
+        "se": 0.006883458433084346,
+        "n": 2000
+      }
+    }
+  ],
+  "st1": {
+    "gamma": 1.21,
+    "pooledCoverageG2to6": {
+      "value": 0.8814,
+      "se": 0.003233172435859245,
+      "n": 10000
+    },
+    "coverageAtStopAll": {
+      "value": 0.9135,
+      "se": 0.006285608562422576,
+      "n": 2000
+    },
+    "coverageAtStopConfirmed": {
+      "value": 0.8722627737226277,
+      "se": 0.011642506821366543,
+      "n": 822
+    },
+    "meanStoppingGeneration": {
+      "value": 5.5585,
+      "se": 0.04085490713143746,
+      "n": 2000
+    },
+    "endingShares": {
+      "CONFIRMED": {
+        "value": 0.411,
+        "se": 0.011001795308039502,
+        "n": 2000
+      },
+      "FLAT_TOP": {
+        "value": 0.346,
+        "se": 0.010636822833910509,
+        "n": 2000
+      },
+      "UNRESOLVED": {
+        "value": 0.243,
+        "se": 0.009590385810800314,
+        "n": 2000
+      }
+    }
+  },
+  "st2": {
+    "peakedMin": 0.15,
+    "nPeaked": 608,
+    "v1": {
+      "value": 0.7927631578947368,
+      "se": 0.016438168306381243,
+      "n": 608
+    },
+    "v1b": {
+      "value": 0.703,
+      "se": 0.010217411609600545,
+      "n": 2000
+    },
+    "v4a": {
+      "g2": {
+        "all": {
+          "value": 0.82,
+          "se": 0.008590692637965813,
+          "n": 2000
+        },
+        "peaked": {
+          "value": 0.930921052631579,
+          "se": 0.010284365241434697,
+          "n": 608
+        },
+        "middle": {
+          "value": 0.8335467349551856,
+          "se": 0.013328633296700736,
+          "n": 781
+        },
+        "flat": {
+          "value": 0.6923076923076923,
+          "se": 0.018671847555293882,
+          "n": 611
+        }
+      },
+      "g3": {
+        "all": {
+          "value": 0.9065,
+          "se": 0.006509905913298595,
+          "n": 2000
+        },
+        "peaked": {
+          "value": 0.90625,
+          "se": 0.011821099104823232,
+          "n": 608
+        },
+        "middle": {
+          "value": 0.9372599231754162,
+          "se": 0.008677148494652188,
+          "n": 781
+        },
+        "flat": {
+          "value": 0.867430441898527,
+          "se": 0.013718879101708284,
+          "n": 611
+        }
+      },
+      "g4": {
+        "all": {
+          "value": 0.898,
+          "se": 0.006767421961131136,
+          "n": 2000
+        },
+        "peaked": {
+          "value": 0.8470394736842105,
+          "se": 0.014597877667987107,
+          "n": 608
+        },
+        "middle": {
+          "value": 0.9436619718309859,
+          "se": 0.008250561983811085,
+          "n": 781
+        },
+        "flat": {
+          "value": 0.8903436988543372,
+          "se": 0.012640813847916084,
+          "n": 611
+        }
+      },
+      "g5": {
+        "all": {
+          "value": 0.894,
+          "se": 0.006883458433084346,
+          "n": 2000
+        },
+        "peaked": {
+          "value": 0.8453947368421053,
+          "se": 0.014661895417706333,
+          "n": 608
+        },
+        "middle": {
+          "value": 0.9295774647887324,
+          "se": 0.009155311056706469,
+          "n": 781
+        },
+        "flat": {
+          "value": 0.8968903436988543,
+          "se": 0.012302651975400746,
+          "n": 611
+        }
+      },
+      "g6": {
+        "all": {
+          "value": 0.8885,
+          "se": 0.00703803061942757,
+          "n": 2000
+        },
+        "peaked": {
+          "value": 0.8207236842105263,
+          "se": 0.015556366017225418,
+          "n": 608
+        },
+        "middle": {
+          "value": 0.9270166453265045,
+          "se": 0.00930743817576955,
+          "n": 781
+        },
+        "flat": {
+          "value": 0.9067103109656302,
+          "se": 0.011766044723514583,
+          "n": 611
+        }
+      }
+    },
+    "v5a": {
+      "value": 0.5557913499472136,
+      "se": 0.022351755942265242,
+      "n": 608
+    },
+    "v6Within15": {
+      "value": 0.788135593220339,
+      "se": 0.016823000796405797,
+      "n": 590
+    },
+    "v6Within25": {
+      "value": 0.9271186440677966,
+      "se": 0.010701628570003572,
+      "n": 590
+    },
+    "confirmedByG5Peaked": {
+      "value": 0.6842105263157895,
+      "se": 0.018851326300299447,
+      "n": 608
+    }
+  }
+}

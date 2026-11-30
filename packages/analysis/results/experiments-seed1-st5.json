@@ -1,0 +1,434 @@
+{
+  "seed": 1,
+  "part": "st5",
+  "script": "packages/analysis/scripts/experiments.ts",
+  "selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "specV1Selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "adoptedEqualsSpecV1": true,
+  "st5": {
+    "base": {
+      "id": "base",
+      "description": "GAMMA 1.21, spec v1",
+      "config": {},
+      "coverageConfirmed": {
+        "value": 0.8240343347639485,
+        "se": 0.012473222386792918,
+        "n": 932
+      },
+      "coverageAllStops": {
+        "value": 0.89,
+        "se": 0.006996427659884721,
+        "n": 2000
+      },
+      "confirmedByG5": {
+        "value": 0.356,
+        "se": 0.010706633457814833,
+        "n": 2000
+      },
+      "confirmedByG5Peaked": {
+        "value": 0.7516447368421053,
+        "se": 0.017522303757774443,
+        "n": 608
+      },
+      "confirmedByG8": {
+        "value": 0.466,
+        "se": 0.011154460991011623,
+        "n": 2000
+      },
+      "confirmationLoss": 0,
+      "reaches85": false
+    },
+    "options": [
+      {
+        "id": "a",
+        "description": "width condition at two consecutive Generations",
+        "config": {
+          "confirmWidthConsecutive": true
+        },
+        "coverageConfirmed": {
+          "value": 0.8169364881693649,
+          "se": 0.01364700243827464,
+          "n": 803
+        },
+        "coverageAllStops": {
+          "value": 0.8915,
+          "se": 0.00695441406590088,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.273,
+          "se": 0.009961701661864804,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.6529605263157895,
+          "se": 0.0193055025812964,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.4015,
+          "se": 0.010961244226820238,
+          "n": 2000
+        },
+        "confirmationLoss": 0.08299999999999996,
+        "reaches85": false
+      },
+      {
+        "id": "b-all 0.03",
+        "description": "+0.03 Octave on each end of every bounded Ideal range (enters the width test and the Window)",
+        "config": {
+          "rangeAllowance": 0.03
+        },
+        "coverageConfirmed": {
+          "value": 0.8642857142857143,
+          "se": 0.011816852290536825,
+          "n": 840
+        },
+        "coverageAllStops": {
+          "value": 0.9145,
+          "se": 0.006252589463574273,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.3075,
+          "se": 0.01031852096959637,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.7088815789473685,
+          "se": 0.018423405003824826,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.42,
+          "se": 0.011036303729057116,
+          "n": 2000
+        },
+        "confirmationLoss": 0.04849999999999999,
+        "reaches85": true
+      },
+      {
+        "id": "b-all 0.05",
+        "description": "+0.05 Octave on each end of every bounded Ideal range (enters the width test and the Window)",
+        "config": {
+          "rangeAllowance": 0.05
+        },
+        "coverageConfirmed": {
+          "value": 0.8980645161290323,
+          "se": 0.010868399947462927,
+          "n": 775
+        },
+        "coverageAllStops": {
+          "value": 0.936,
+          "se": 0.00547284204047586,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.2815,
+          "se": 0.010056285347980138,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.6726973684210527,
+          "se": 0.019029738626809258,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.3875,
+          "se": 0.01089366214824014,
+          "n": 2000
+        },
+        "confirmationLoss": 0.07450000000000001,
+        "reaches85": true
+      },
+      {
+        "id": "b-all 0.08",
+        "description": "+0.08 Octave on each end of every bounded Ideal range (enters the width test and the Window)",
+        "config": {
+          "rangeAllowance": 0.08
+        },
+        "coverageConfirmed": {
+          "value": 0.9234303215926493,
+          "se": 0.010405761947543868,
+          "n": 653
+        },
+        "coverageAllStops": {
+          "value": 0.9525,
+          "se": 0.00475624589355933,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.228,
+          "se": 0.009381257911389069,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.5838815789473685,
+          "se": 0.01999028879006071,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.3265,
+          "se": 0.010485650909695592,
+          "n": 2000
+        },
+        "confirmationLoss": 0.12799999999999997,
+        "reaches85": true
+      },
+      {
+        "id": "b-reported 0.03",
+        "description": "+0.03 Octave on each end of a CONFIRMED result's reported range only",
+        "config": {
+          "confirmedRangeAllowance": 0.03
+        },
+        "coverageConfirmed": {
+          "value": 0.8733905579399142,
+          "se": 0.010892544367186,
+          "n": 932
+        },
+        "coverageAllStops": {
+          "value": 0.913,
+          "se": 0.006302023484564302,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.356,
+          "se": 0.010706633457814833,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.7516447368421053,
+          "se": 0.017522303757774443,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.466,
+          "se": 0.011154460991011623,
+          "n": 2000
+        },
+        "confirmationLoss": 0,
+        "reaches85": true
+      },
+      {
+        "id": "b-reported 0.05",
+        "description": "+0.05 Octave on each end of a CONFIRMED result's reported range only",
+        "config": {
+          "confirmedRangeAllowance": 0.05
+        },
+        "coverageConfirmed": {
+          "value": 0.9045064377682404,
+          "se": 0.009626865897063916,
+          "n": 932
+        },
+        "coverageAllStops": {
+          "value": 0.9275,
+          "se": 0.005798437289477226,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.356,
+          "se": 0.010706633457814833,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.7516447368421053,
+          "se": 0.017522303757774443,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.466,
+          "se": 0.011154460991011623,
+          "n": 2000
+        },
+        "confirmationLoss": 0,
+        "reaches85": true
+      },
+      {
+        "id": "b-reported 0.08",
+        "description": "+0.08 Octave on each end of a CONFIRMED result's reported range only",
+        "config": {
+          "confirmedRangeAllowance": 0.08
+        },
+        "coverageConfirmed": {
+          "value": 0.9345493562231759,
+          "se": 0.008101214408912203,
+          "n": 932
+        },
+        "coverageAllStops": {
+          "value": 0.9415,
+          "se": 0.0052477495176503994,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.356,
+          "se": 0.010706633457814833,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.7516447368421053,
+          "se": 0.017522303757774443,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.466,
+          "se": 0.011154460991011623,
+          "n": 2000
+        },
+        "confirmationLoss": 0,
+        "reaches85": true
+      },
+      {
+        "id": "c 1.25",
+        "description": "GAMMA 1.25 for a CONFIRMED result's reported range only",
+        "config": {
+          "confirmedRangeGamma": 1.25
+        },
+        "coverageConfirmed": {
+          "value": 0.8465665236051502,
+          "se": 0.011805452871732462,
+          "n": 932
+        },
+        "coverageAllStops": {
+          "value": 0.9005,
+          "se": 0.006693270874542581,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.356,
+          "se": 0.010706633457814833,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.7516447368421053,
+          "se": 0.017522303757774443,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.466,
+          "se": 0.011154460991011623,
+          "n": 2000
+        },
+        "confirmationLoss": 0,
+        "reaches85": false
+      },
+      {
+        "id": "c 1.3",
+        "description": "GAMMA 1.3 for a CONFIRMED result's reported range only",
+        "config": {
+          "confirmedRangeGamma": 1.3
+        },
+        "coverageConfirmed": {
+          "value": 0.8551502145922747,
+          "se": 0.011528483343099636,
+          "n": 932
+        },
+        "coverageAllStops": {
+          "value": 0.9045,
+          "se": 0.006571900410079265,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.356,
+          "se": 0.010706633457814833,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.7516447368421053,
+          "se": 0.017522303757774443,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.466,
+          "se": 0.011154460991011623,
+          "n": 2000
+        },
+        "confirmationLoss": 0,
+        "reaches85": true
+      },
+      {
+        "id": "c 1.35",
+        "description": "GAMMA 1.35 for a CONFIRMED result's reported range only",
+        "config": {
+          "confirmedRangeGamma": 1.35
+        },
+        "coverageConfirmed": {
+          "value": 0.8819742489270386,
+          "se": 0.010568379082628837,
+          "n": 932
+        },
+        "coverageAllStops": {
+          "value": 0.917,
+          "se": 0.006168914004912047,
+          "n": 2000
+        },
+        "confirmedByG5": {
+          "value": 0.356,
+          "se": 0.010706633457814833,
+          "n": 2000
+        },
+        "confirmedByG5Peaked": {
+          "value": 0.7516447368421053,
+          "se": 0.017522303757774443,
+          "n": 608
+        },
+        "confirmedByG8": {
+          "value": 0.466,
+          "se": 0.011154460991011623,
+          "n": 2000
+        },
+        "confirmationLoss": 0,
+        "reaches85": true
+      }
+    ],
+    "adopted": "b-reported 0.03",
+    "rule": "If coverage among CONFIRMED is below 85%, take (a), then (b), then (c); in the first family with a variant reaching 85%, adopt the variant with the smallest loss in CONFIRMED by Generation 5 (ties: the smaller change)."
+  }
+}

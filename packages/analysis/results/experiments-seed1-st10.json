@@ -1,0 +1,545 @@
+{
+  "seed": 1,
+  "part": "st10",
+  "script": "packages/analysis/scripts/experiments.ts",
+  "selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "specV1Selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "adoptedEqualsSpecV1": true,
+  "st10": {
+    "variants": [
+      {
+        "id": "a",
+        "description": "lack-of-fit check as built (shape and dispersion block)",
+        "config": {},
+        "strata": [
+          {
+            "stratum": "peaked (c >= 0.15)",
+            "n": 608,
+            "confirmedByG6": {
+              "value": 0.819078947368421,
+              "se": 0.015611895839004573,
+              "n": 608
+            },
+            "confirmedWrongByG6": {
+              "value": 0.01644736842105263,
+              "se": 0.005158164914449952,
+              "n": 608
+            },
+            "lofFlagG4": {
+              "value": 0.08388157894736842,
+              "se": 0.011242355565112199,
+              "n": 608
+            },
+            "lofShapeG4": {
+              "value": 0.049342105263157895,
+              "se": 0.008783531793945917,
+              "n": 608
+            }
+          },
+          {
+            "stratum": "middle (0.06-0.15)",
+            "n": 781,
+            "confirmedByG6": {
+              "value": 0.322663252240717,
+              "se": 0.016728290263113142,
+              "n": 781
+            },
+            "confirmedWrongByG6": {
+              "value": 0.028169014084507043,
+              "se": 0.005920463084676876,
+              "n": 781
+            },
+            "lofFlagG4": {
+              "value": 0.0678617157490397,
+              "se": 0.008999680125531696,
+              "n": 781
+            },
+            "lofShapeG4": {
+              "value": 0.02176696542893726,
+              "se": 0.0052214916659522785,
+              "n": 781
+            }
+          },
+          {
+            "stratum": "flat (c < 0.06)",
+            "n": 611,
+            "confirmedByG6": {
+              "value": 0.09165302782324058,
+              "se": 0.011672897976033002,
+              "n": 611
+            },
+            "confirmedWrongByG6": {
+              "value": 0.014729950900163666,
+              "se": 0.004873687568795972,
+              "n": 611
+            },
+            "lofFlagG4": {
+              "value": 0.06382978723404255,
+              "se": 0.009889367192226363,
+              "n": 611
+            },
+            "lofShapeG4": {
+              "value": 0.019639934533551555,
+              "se": 0.00561360976329684,
+              "n": 611
+            }
+          },
+          {
+            "stratum": "exactly flat (c = 0)",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.0155,
+              "se": 0.0027622228367747597,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0,
+              "se": 0,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.084,
+              "se": 0.0062025801083097675,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.029,
+              "se": 0.003752265982043384,
+              "n": 2000
+            }
+          },
+          {
+            "stratum": "two peaks 1.5 Octaves apart",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.413,
+              "se": 0.011009791097019052,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0.026,
+              "se": 0.003558370413546066,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.0915,
+              "se": 0.00644700511865781,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.051,
+              "se": 0.004919298730510275,
+              "n": 2000
+            }
+          },
+          {
+            "stratum": "5% outlier Visits",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.236,
+              "se": 0.009494840704298308,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0.0195,
+              "se": 0.0030919047527373806,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.4215,
+              "se": 0.01104168805029376,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.0325,
+              "se": 0.003965081966365891,
+              "n": 2000
+            }
+          }
+        ],
+        "v1": {
+          "value": 0.84375,
+          "se": 0.01472533271337992,
+          "n": 608
+        }
+      },
+      {
+        "id": "b",
+        "description": "dispersion component only blocks",
+        "config": {
+          "lackOfFitBlocking": "dispersion"
+        },
+        "strata": [
+          {
+            "stratum": "peaked (c >= 0.15)",
+            "n": 608,
+            "confirmedByG6": {
+              "value": 0.8338815789473685,
+              "se": 0.015094172108602012,
+              "n": 608
+            },
+            "confirmedWrongByG6": {
+              "value": 0.01644736842105263,
+              "se": 0.005158164914449952,
+              "n": 608
+            },
+            "lofFlagG4": {
+              "value": 0.03453947368421053,
+              "se": 0.007405823015876134,
+              "n": 608
+            },
+            "lofShapeG4": {
+              "value": 0.049342105263157895,
+              "se": 0.008783531793945917,
+              "n": 608
+            }
+          },
+          {
+            "stratum": "middle (0.06-0.15)",
+            "n": 781,
+            "confirmedByG6": {
+              "value": 0.3290653008962868,
+              "se": 0.016813404225257265,
+              "n": 781
+            },
+            "confirmedWrongByG6": {
+              "value": 0.030729833546734954,
+              "se": 0.006175569445242702,
+              "n": 781
+            },
+            "lofFlagG4": {
+              "value": 0.046094750320102434,
+              "se": 0.007503309070518199,
+              "n": 781
+            },
+            "lofShapeG4": {
+              "value": 0.02176696542893726,
+              "se": 0.0052214916659522785,
+              "n": 781
+            }
+          },
+          {
+            "stratum": "flat (c < 0.06)",
+            "n": 611,
+            "confirmedByG6": {
+              "value": 0.09165302782324058,
+              "se": 0.011672897976033002,
+              "n": 611
+            },
+            "confirmedWrongByG6": {
+              "value": 0.014729950900163666,
+              "se": 0.004873687568795972,
+              "n": 611
+            },
+            "lofFlagG4": {
+              "value": 0.044189852700491,
+              "se": 0.00831431530453987,
+              "n": 611
+            },
+            "lofShapeG4": {
+              "value": 0.019639934533551555,
+              "se": 0.00561360976329684,
+              "n": 611
+            }
+          },
+          {
+            "stratum": "exactly flat (c = 0)",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.0165,
+              "se": 0.0028484864401994267,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0,
+              "se": 0,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.055,
+              "se": 0.005097793640389928,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.029,
+              "se": 0.003752265982043384,
+              "n": 2000
+            }
+          },
+          {
+            "stratum": "two peaks 1.5 Octaves apart",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.4215,
+              "se": 0.01104168805029376,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0.0275,
+              "se": 0.0036567574434189644,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.0405,
+              "se": 0.004407933189148856,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.051,
+              "se": 0.004919298730510275,
+              "n": 2000
+            }
+          },
+          {
+            "stratum": "5% outlier Visits",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.2395,
+              "se": 0.00954305375652888,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0.02,
+              "se": 0.0031304951684997056,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.39,
+              "se": 0.01090642012761291,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.0325,
+              "se": 0.003965081966365891,
+              "n": 2000
+            }
+          }
+        ],
+        "v1": {
+          "value": 0.84375,
+          "se": 0.01472533271337992,
+          "n": 608
+        }
+      },
+      {
+        "id": "c",
+        "description": "as built, five Candidates, 19 scored Prey per Visit",
+        "config": {
+          "candidatesPerGeneration": 5,
+          "scoredPrey": 19
+        },
+        "strata": [
+          {
+            "stratum": "peaked (c >= 0.15)",
+            "n": 608,
+            "confirmedByG6": {
+              "value": 0.8042763157894737,
+              "se": 0.016090611211526454,
+              "n": 608
+            },
+            "confirmedWrongByG6": {
+              "value": 0.024671052631578948,
+              "se": 0.0062909699007508086,
+              "n": 608
+            },
+            "lofFlagG4": {
+              "value": 0.07894736842105263,
+              "se": 0.010936019180992906,
+              "n": 608
+            },
+            "lofShapeG4": {
+              "value": 0.03289473684210526,
+              "se": 0.007233496771484873,
+              "n": 608
+            }
+          },
+          {
+            "stratum": "middle (0.06-0.15)",
+            "n": 781,
+            "confirmedByG6": {
+              "value": 0.2880921895006402,
+              "se": 0.01620511450261071,
+              "n": 781
+            },
+            "confirmedWrongByG6": {
+              "value": 0.03201024327784891,
+              "se": 0.006298749708580805,
+              "n": 781
+            },
+            "lofFlagG4": {
+              "value": 0.10627400768245839,
+              "se": 0.011027833658658028,
+              "n": 781
+            },
+            "lofShapeG4": {
+              "value": 0.04481434058898848,
+              "se": 0.0074033261952720485,
+              "n": 781
+            }
+          },
+          {
+            "stratum": "flat (c < 0.06)",
+            "n": 611,
+            "confirmedByG6": {
+              "value": 0.07855973813420622,
+              "se": 0.010884613209072467,
+              "n": 611
+            },
+            "confirmedWrongByG6": {
+              "value": 0.01309328968903437,
+              "se": 0.004598771531358391,
+              "n": 611
+            },
+            "lofFlagG4": {
+              "value": 0.06546644844517185,
+              "se": 0.010006592963560356,
+              "n": 611
+            },
+            "lofShapeG4": {
+              "value": 0.03927986906710311,
+              "se": 0.007858919786965717,
+              "n": 611
+            }
+          },
+          {
+            "stratum": "exactly flat (c = 0)",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.011,
+              "se": 0.002332273568859365,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0,
+              "se": 0,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.0935,
+              "se": 0.006509905913298594,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.0335,
+              "se": 0.004023540107914919,
+              "n": 2000
+            }
+          },
+          {
+            "stratum": "two peaks 1.5 Octaves apart",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.384,
+              "se": 0.010875293099498515,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0.0205,
+              "se": 0.00316857617866448,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.0945,
+              "se": 0.0065410148295199574,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.046,
+              "se": 0.00468422885862764,
+              "n": 2000
+            }
+          },
+          {
+            "stratum": "5% outlier Visits",
+            "n": 2000,
+            "confirmedByG6": {
+              "value": 0.2355,
+              "se": 0.009487880427155477,
+              "n": 2000
+            },
+            "confirmedWrongByG6": {
+              "value": 0.0245,
+              "se": 0.003456859123539749,
+              "n": 2000
+            },
+            "lofFlagG4": {
+              "value": 0.379,
+              "se": 0.010848018252197035,
+              "n": 2000
+            },
+            "lofShapeG4": {
+              "value": 0.0395,
+              "se": 0.00435544199823623,
+              "n": 2000
+            }
+          }
+        ],
+        "v1": {
+          "value": 0.8157894736842105,
+          "se": 0.01572151812291758,
+          "n": 608
+        }
+      }
+    ],
+    "confirmedWrongDropFromShape": {
+      "value": 0.0015,
+      "se": 0.0011178102477052748,
+      "n": 2000
+    },
+    "dropShape": true,
+    "fiveCandidateTwoPeakFlagG4": {
+      "value": 0.0945,
+      "se": 0.0065410148295199574,
+      "n": 2000
+    },
+    "adoptFiveCandidates": false
+  }
+}

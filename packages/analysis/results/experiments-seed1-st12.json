@@ -1,0 +1,170 @@
+{
+  "seed": 1,
+  "part": "st12",
+  "script": "packages/analysis/scripts/experiments.ts",
+  "selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "specV1Selection": {
+    "candidatesPerGeneration": 4,
+    "windowStart": 1,
+    "windowMin": 0.75,
+    "warmupFirstVisitExtra": 18,
+    "warmupOutward": 15,
+    "warmupReturn": 9,
+    "scoredPrey": 27,
+    "confidence": 0.9,
+    "gamma": 1.21,
+    "minGenerations": 3,
+    "maxGenerations": 8,
+    "widthConfirm": 0.6,
+    "stable": 0.15,
+    "lackOfFitAlpha": 0.05,
+    "lackOfFitBlocking": "shapeAndDispersion",
+    "flatTopMaxPeakedness": 0.15,
+    "flatTopLevel": 0.05,
+    "flatTopMinGeneration": 4,
+    "flatTopSlopeCondition": true,
+    "confirmWidthConsecutive": false,
+    "rangeAllowance": 0,
+    "confirmedRangeAllowance": 0,
+    "confirmedRangeGamma": null
+  },
+  "adoptedEqualsSpecV1": true,
+  "st12": [
+    {
+      "label": "baseline: Current sensitivity kept between Generations",
+      "v1": {
+        "value": 0.84375,
+        "se": 0.01472533271337992,
+        "n": 608
+      },
+      "v2": {
+        "value": 0.781,
+        "se": 0.009247675383576135,
+        "n": 2000
+      },
+      "v8": {
+        "value": -0.04476082993778256,
+        "se": 0.010686987472208778,
+        "n": 1150
+      },
+      "within15All": {
+        "value": 0.621,
+        "se": 0.010848018252197035,
+        "n": 2000
+      },
+      "meanPeakMoveG4": {
+        "value": 0,
+        "se": 0,
+        "n": 2000
+      }
+    },
+    {
+      "label": "F3: provisional result used between Generations, Familiarity fixed",
+      "v1": {
+        "value": 0.84375,
+        "se": 0.01472533271337992,
+        "n": 608
+      },
+      "v2": {
+        "value": 0.78,
+        "se": 0.009262828941527529,
+        "n": 2000
+      },
+      "v8": {
+        "value": -0.04349303141940319,
+        "se": 0.01041241253368179,
+        "n": 1150
+      },
+      "within15All": {
+        "value": 0.618,
+        "se": 0.01086452944218018,
+        "n": 2000
+      },
+      "meanPeakMoveG4": {
+        "value": 0,
+        "se": 0,
+        "n": 2000
+      }
+    },
+    {
+      "label": "F3, Familiarity follows use fully",
+      "v1": {
+        "value": 0.8947368421052632,
+        "se": 0.012446122406933121,
+        "n": 608
+      },
+      "v2": {
+        "value": 0.8505,
+        "se": 0.007973385416496557,
+        "n": 2000
+      },
+      "v8": {
+        "value": -0.005120305143466536,
+        "se": 0.009221423003616502,
+        "n": 1150
+      },
+      "within15All": {
+        "value": 0.719,
+        "se": 0.010050845735558775,
+        "n": 2000
+      },
+      "meanPeakMoveG4": {
+        "value": 0.10720197647552196,
+        "se": 0.003175171450268455,
+        "n": 2000
+      }
+    },
+    {
+      "label": "F3, Familiarity follows use by half",
+      "v1": {
+        "value": 0.8947368421052632,
+        "se": 0.012446122406933121,
+        "n": 608
+      },
+      "v2": {
+        "value": 0.854,
+        "se": 0.007895695029571494,
+        "n": 2000
+      },
+      "v8": {
+        "value": -0.00725934210835227,
+        "se": 0.008778560699544895,
+        "n": 1150
+      },
+      "within15All": {
+        "value": 0.72,
+        "se": 0.010039920318408906,
+        "n": 2000
+      },
+      "meanPeakMoveG4": {
+        "value": 0.09563786310419842,
+        "se": 0.002836273737831948,
+        "n": 2000
+      }
+    }
+  ]
+}
