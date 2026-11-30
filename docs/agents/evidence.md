@@ -15,3 +15,7 @@ A passage read verbatim from an opened full text, in the context of its section 
 A preprint counts as E1 only when a peer-reviewed version of the same work exists; its locator carries "(preprint)". A preprint with no peer-reviewed version is E2.
 
 A claim's level is the level of its weakest link. A number from a source that was only seen in a search snippet is E5 until the source is opened.
+
+A vendor document fetched from a mirror counts as the vendor's (E2) when its part number, revision and date are recorded.
+
+A number read off a published figure is our own measurement: E3 when the extraction script and the extracted points are committed, otherwise E5.
