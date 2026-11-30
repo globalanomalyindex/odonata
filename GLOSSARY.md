@@ -10,6 +10,10 @@ Finding a player's ideal aim sensitivity by placing them in an engineered enviro
 The Counts per 360 at which a player's Fitness in the Niche peaks.
 _Avoid_: optimal sens, best sens, perfect sensitivity
 
+**Ideal range**:
+The interval of Counts per 360 within which a player's Ideal sensitivity likely lies, given the evidence so far; it narrows with each Generation.
+_Avoid_: plateau, flat region, confidence band (in player-facing text)
+
 **Counts per 360**:
 The number of mouse counts that turn the player's view one full revolution; the study's core unit, independent of DPI.
 _Avoid_: sens (unqualified), eDPI
@@ -32,17 +36,51 @@ _Avoid_: arena, aim trainer, map, level
 A moving thing in the Niche that the player hunts.
 _Avoid_: target, bot, enemy
 
+**Strike**:
+A click made to capture Prey; it is a Capture if the crosshair is on the Prey, otherwise a Miss.
+_Avoid_: shot, fire, click (in study text)
+
+**Capture**:
+A Strike that takes its Prey.
+_Avoid_: kill, hit, frag
+
+**Miss**:
+A Strike that takes nothing; it costs the player time, as a failed strike costs a dragonfly energy.
+_Avoid_: whiff
+
+**Link**:
+The path Prey state travels from the Niche's simulation to the player's screen, which can add latency and jitter the way an online game's network does.
+_Avoid_: lag, netcode, ping
+
 **Selection**:
-The search in which Candidates compete across rounds, scored by the player's Fitness in the Niche, until the Ideal sensitivity remains.
+The search in which Candidates compete across Generations, scored by the player's Fitness in the Niche, until the Ideal sensitivity remains.
 _Avoid_: sens finder, binary search, calibration (that is a different concept)
 
+**Generation**:
+One Selection session: Candidates are scored after their Warm-up, and the survivors seed the next Generation.
+_Avoid_: round, iteration, run
+
+**Warm-up**:
+The unscored stretch at the start of each Candidate's exposure that lets the player adapt to it.
+_Avoid_: practice, burn-in
+
 **Candidate**:
-One Counts per 360 value under evaluation during Selection.
+One Counts per 360 value under evaluation during Selection, hidden from the player.
 _Avoid_: test sens, option
 
 **Fitness**:
-The performance score a Candidate earns in the Niche; the quantity whose peak defines Ideal sensitivity.
-_Avoid_: score (unqualified), accuracy
+The net capture rate a Candidate earns in the Niche: Captures per minute, with each Miss costing a fixed time penalty; the quantity whose peak defines Ideal sensitivity.
+_Avoid_: score (unqualified), accuracy, throughput
+
+### Comparison
+
+**Standard procedure**:
+The most common existing way players find a sensitivity, run inside the app as the comparison to Selection.
+_Avoid_: control, baseline method
+
+**Benchmark**:
+A fixed set of conventional aim tasks, outside the Niche, that neither Selection nor the Standard procedure was tuned on; it judges the sensitivities they produce.
+_Avoid_: test, eval, validation task
 
 ### Calibration
 

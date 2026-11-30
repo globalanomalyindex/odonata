@@ -1,0 +1,3 @@
+# One TypeScript codebase; the validated estimator is the shipped estimator
+
+The app, the case study site, the Niche, Selection, Calibration, and the Simulated-player experiments live in one TypeScript monorepo. Selection's estimator runs in the player's browser, and the Simulated-player experiments import that same module, so the code validated in simulation is byte-for-byte the code that ships. Research analysis in Python would be the usual choice; we decline it because two implementations of the estimator would drift, and the case study's central claim rests on the shipped one. Rendering engine, framework, and hosting are chosen separately by the Chief Architect against current documentation.
