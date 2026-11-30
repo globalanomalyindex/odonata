@@ -16,6 +16,15 @@ How this study is run: who decides, who builds, who checks, and how text moves b
 
 The Chief Architect is called only for hard design and engineering calls: the sensitivity estimator, the test protocol, the calibration method, and any engineering problem two specialists failed at. Everything else stays below that tier.
 
+### Design cells
+
+The study's two novel problems (the algorithm that turns dragonfly research into the Niche and Selection, and reference-free Calibration) each run as a design cell. In phase one, two `opus` helpers each propose candidate solutions in isolated contexts, blind to each other, so their ideas are independent rather than anchored on one another. In phase two, the Chief Architect (`fable`, `xhigh`) reads both proposals and the research notes and writes the design memo: the chosen design, its evidence, its risks, and draft ADRs. The memo goes through normalizer intake, then to the PI as a grilling round before anything is built.
+
+| Cell | Helper 1 | Helper 2 |
+| --- | --- | --- |
+| A: algorithm | Bio-inspired systems researcher: Niche designs scaled from dragonfly conditions | Adaptive-experimentation researcher: Selection under noise and adaptation |
+| B: Calibration | Sensing & HID inventor: new Self-reference methods | Metrology statistician: fusing weak references into one estimate with honest uncertainty |
+
 ### Specialists
 
 | Role | Model | Owned paths | Expertise |
