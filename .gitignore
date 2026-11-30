@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.scratch/
+.claude/settings.local.json
+.claude/worktrees/
+data/raw/**/*.private.*
