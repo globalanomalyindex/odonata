@@ -1,0 +1,593 @@
+{
+  "seed": 1,
+  "part": "main",
+  "script": "packages/analysis/scripts/run-experiments.ts",
+  "vTable": [
+    {
+      "id": "V1",
+      "criterion": "Within 15%, peaked stratum, after 4 Generations",
+      "passMark": ">= 75%",
+      "memo": "83%",
+      "memoValue": 0.83,
+      "reproduced": {
+        "value": 0.8126550868486352,
+        "se": 0.013743791590386932,
+        "n": 806
+      },
+      "pass": true
+    },
+    {
+      "id": "V2",
+      "criterion": "Within 25%, whole population, after 4 Generations",
+      "passMark": ">= 75%",
+      "memo": "79%",
+      "memoValue": 0.79,
+      "reproduced": {
+        "value": 0.7835,
+        "se": 0.009209444880121712,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V3",
+      "criterion": "Fitness at the result within 2% of peak Fitness, whole population, after 4 Generations",
+      "passMark": ">= 85%",
+      "memo": "91%",
+      "memoValue": 0.91,
+      "reproduced": {
+        "value": 0.877,
+        "se": 0.007344079247938437,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g2 overall",
+      "criterion": "Coverage of the 90% Ideal range, Generation 2, overall",
+      "passMark": "85-95%",
+      "memo": "88-93%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9115,
+        "se": 0.006350895606133045,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g2 peaked",
+      "criterion": "Coverage, Generation 2, peaked stratum",
+      "passMark": ">= 80%",
+      "memo": "85-91%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8622828784119106,
+        "se": 0.012138117268783713,
+        "n": 806
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g2 middle",
+      "criterion": "Coverage, Generation 2, middle stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9313893653516295,
+        "se": 0.010469527411595918,
+        "n": 583
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g2 flat",
+      "criterion": "Coverage, Generation 2, flat stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9574468085106383,
+        "se": 0.008165876204002978,
+        "n": 611
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g3 overall",
+      "criterion": "Coverage of the 90% Ideal range, Generation 3, overall",
+      "passMark": "85-95%",
+      "memo": "88-93%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8945,
+        "se": 0.006869124762296869,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g3 peaked",
+      "criterion": "Coverage, Generation 3, peaked stratum",
+      "passMark": ">= 80%",
+      "memo": "85-91%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8486352357320099,
+        "se": 0.012624244684483288,
+        "n": 806
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g3 middle",
+      "criterion": "Coverage, Generation 3, middle stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9228130360205832,
+        "se": 0.011053366303524551,
+        "n": 583
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g3 flat",
+      "criterion": "Coverage, Generation 3, flat stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9279869067103109,
+        "se": 0.010458178553905437,
+        "n": 611
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g4 overall",
+      "criterion": "Coverage of the 90% Ideal range, Generation 4, overall",
+      "passMark": "85-95%",
+      "memo": "88-93%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8815,
+        "se": 0.007226954752867907,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g4 peaked",
+      "criterion": "Coverage, Generation 4, peaked stratum",
+      "passMark": ">= 80%",
+      "memo": "85-91%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8225806451612904,
+        "se": 0.013456193393907884,
+        "n": 806
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g4 middle",
+      "criterion": "Coverage, Generation 4, middle stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9210977701543739,
+        "se": 0.011165115666239398,
+        "n": 583
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g4 flat",
+      "criterion": "Coverage, Generation 4, flat stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9214402618657938,
+        "se": 0.010884613209072469,
+        "n": 611
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g5 overall",
+      "criterion": "Coverage of the 90% Ideal range, Generation 5, overall",
+      "passMark": "85-95%",
+      "memo": "88-93%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8695,
+        "se": 0.00753225563825339,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g5 peaked",
+      "criterion": "Coverage, Generation 5, peaked stratum",
+      "passMark": ">= 80%",
+      "memo": "85-91%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8126550868486352,
+        "se": 0.013743791590386932,
+        "n": 806
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g5 middle",
+      "criterion": "Coverage, Generation 5, middle stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9039451114922813,
+        "se": 0.01220383954579459,
+        "n": 583
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g5 flat",
+      "criterion": "Coverage, Generation 5, flat stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.911620294599018,
+        "se": 0.01148319294675492,
+        "n": 611
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g6 overall",
+      "criterion": "Coverage of the 90% Ideal range, Generation 6, overall",
+      "passMark": "85-95%",
+      "memo": "88-93%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.87,
+        "se": 0.007519973404208289,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g6 peaked",
+      "criterion": "Coverage, Generation 6, peaked stratum",
+      "passMark": ">= 80%",
+      "memo": "85-91%",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8101736972704715,
+        "se": 0.013813373133382087,
+        "n": 806
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g6 middle",
+      "criterion": "Coverage, Generation 6, middle stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.8936535162950258,
+        "se": 0.012767676618083194,
+        "n": 583
+      },
+      "pass": true
+    },
+    {
+      "id": "V4 g6 flat",
+      "criterion": "Coverage, Generation 6, flat stratum",
+      "passMark": ">= 80%",
+      "memo": "not given",
+      "memoValue": null,
+      "reproduced": {
+        "value": 0.9263502454991817,
+        "se": 0.010567023107440008,
+        "n": 611
+      },
+      "pass": true
+    },
+    {
+      "id": "V5a",
+      "criterion": "Median Ideal range width, peaked stratum, after 4 Generations (octaves)",
+      "passMark": "<= 0.6",
+      "memo": "0.52",
+      "memoValue": 0.52,
+      "reproduced": {
+        "value": 0.476756674053072,
+        "se": 0.014859219696873269,
+        "n": 806
+      },
+      "pass": true
+    },
+    {
+      "id": "V5b",
+      "criterion": "Median width, flat stratum, after 4 Generations (octaves)",
+      "passMark": ">= 1.5",
+      "memo": "2.3",
+      "memoValue": 2.3,
+      "reproduced": {
+        "value": 2.358839469844657,
+        "se": 0.04766155318048294,
+        "n": 611
+      },
+      "pass": true
+    },
+    {
+      "id": "V5c",
+      "criterion": "Median width from Generation 2 onward never increases (G2..G8: 2.000, 1.201, 1.017, 0.883, 0.802, 0.721, 0.674)",
+      "passMark": "never increases",
+      "memo": "Held",
+      "memoValue": null,
+      "reproduced": {
+        "value": 1,
+        "se": 0,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V6 (15%)",
+      "criterion": "Among results CONFIRMED by Generation 5, within 15%",
+      "passMark": ">= 75%",
+      "memo": "80%",
+      "memoValue": 0.8,
+      "reproduced": {
+        "value": 0.8012987012987013,
+        "se": 0.014379778938916227,
+        "n": 770
+      },
+      "pass": true
+    },
+    {
+      "id": "V6 (25%)",
+      "criterion": "Among results CONFIRMED by Generation 5, within 25%",
+      "passMark": ">= 90%",
+      "memo": "93%",
+      "memoValue": 0.93,
+      "reproduced": {
+        "value": 0.9454545454545454,
+        "se": 0.008183785674495852,
+        "n": 770
+      },
+      "pass": true
+    },
+    {
+      "id": "V7",
+      "criterion": "CONFIRMED on exactly flat Fitness by Generation 6",
+      "passMark": "<= 5%",
+      "memo": "3%",
+      "memoValue": 0.03,
+      "reproduced": {
+        "value": 0.02,
+        "se": 0.0031304951684997056,
+        "n": 2000
+      },
+      "pass": true
+    },
+    {
+      "id": "V8",
+      "criterion": "Mean signed error toward the habitual value, time constant <= 0.5 min, after 4 Generations (octaves)",
+      "passMark": "|.| <= 0.05",
+      "memo": "0.04 to 0.06",
+      "memoValue": 0.05,
+      "reproduced": {
+        "value": -0.04396906434443872,
+        "se": 0.010695781855911763,
+        "n": 1150
+      },
+      "pass": true
+    },
+    {
+      "id": "V9 (Level 0 proxy)",
+      "criterion": "Doubling every Counts per 360 of the Simulated player (+1 octave) moves the result by exactly +1 octave, same seed (max deviation)",
+      "passMark": "exact",
+      "memo": "Not executed",
+      "memoValue": null,
+      "reproduced": {
+        "value": 2.7711166694643907e-13,
+        "se": 0,
+        "n": 0
+      },
+      "pass": true
+    }
+  ],
+  "c36": {
+    "within15AllG4": {
+      "value": 0.6195,
+      "se": 0.010856328799368596,
+      "n": 2000
+    },
+    "within15PeakedG4": {
+      "value": 0.8126550868486352,
+      "se": 0.013743791590386932,
+      "n": 806
+    },
+    "within25AllG4": {
+      "value": 0.7835,
+      "se": 0.009209444880121712,
+      "n": 2000
+    },
+    "coverageAllG4": {
+      "value": 0.8815,
+      "se": 0.007226954752867907,
+      "n": 2000
+    },
+    "medianWidthAllG4": {
+      "value": 1.017041807214123,
+      "se": 0.02959429981259567,
+      "n": 2000
+    },
+    "medianWidthPeakedG4": {
+      "value": 0.476756674053072,
+      "se": 0.014859219696873269,
+      "n": 806
+    },
+    "medianWidthFlatG4": {
+      "value": 2.358839469844657,
+      "se": 0.04766155318048294,
+      "n": 611
+    },
+    "fitnessWithin2AllG4": {
+      "value": 0.877,
+      "se": 0.007344079247938437,
+      "n": 2000
+    },
+    "confirmedByG5Peaked": {
+      "value": 0.7196029776674938,
+      "se": 0.015822155689710612,
+      "n": 806
+    },
+    "confirmedByG5All": {
+      "value": 0.385,
+      "se": 0.010880602005403929,
+      "n": 2000
+    },
+    "medianMinutesPerGeneration": {
+      "value": 11.67391259143071,
+      "se": null,
+      "n": 8000
+    }
+  },
+  "fallback": [
+    {
+      "id": "F1",
+      "label": "15-minute Generations (46 scored Prey per visit), 4 of them",
+      "memo": [
+        "93%",
+        "71%",
+        "86%"
+      ],
+      "memoValues": [
+        0.93,
+        0.71,
+        0.86
+      ],
+      "reproduced": [
+        {
+          "value": 0.8957816377171216,
+          "se": 0.010762314502769257,
+          "n": 806
+        },
+        {
+          "value": 0.701,
+          "se": 0.010237162692855867,
+          "n": 2000
+        },
+        {
+          "value": 0.843,
+          "se": 0.008134832512104968,
+          "n": 2000
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "label": "10-minute Generations, 8 of them",
+      "memo": [
+        "90%",
+        "71%",
+        "87%"
+      ],
+      "memoValues": [
+        0.9,
+        0.71,
+        0.87
+      ],
+      "reproduced": [
+        {
+          "value": 0.8796526054590571,
+          "se": 0.011460575380399244,
+          "n": 806
+        },
+        {
+          "value": 0.703,
+          "se": 0.010217411609600545,
+          "n": 2000
+        },
+        {
+          "value": 0.845,
+          "se": 0.008092434738692676,
+          "n": 2000
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "label": "10-minute Generations, 4 of them, Player uses the provisional result between Generations",
+      "memo": [
+        "88%",
+        "71%",
+        "85%"
+      ],
+      "memoValues": [
+        0.88,
+        0.71,
+        0.85
+      ],
+      "reproduced": [
+        {
+          "value": 0.8126550868486352,
+          "se": 0.013743791590386932,
+          "n": 806
+        },
+        {
+          "value": 0.6165,
+          "se": 0.010872620429316936,
+          "n": 2000
+        },
+        {
+          "value": 0.7825,
+          "se": 0.00922479674572833,
+          "n": 2000
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "label": "c below 0.06 (flat stratum), within 15% after 8 Generations (memo: \"Not reachable within 8 Generations\")",
+      "memo": [
+        "not reachable",
+        "-",
+        "-"
+      ],
+      "memoValues": [
+        null,
+        null,
+        null
+      ],
+      "reproduced": [
+        {
+          "value": 0.4779050736497545,
+          "se": 0.02020807531824958,
+          "n": 611
+        },
+        {
+          "value": 0.4779050736497545,
+          "se": 0.02020807531824958,
+          "n": 611
+        },
+        {
+          "value": 0.6481178396072013,
+          "se": 0.019319905933688493,
+          "n": 611
+        }
+      ]
+    }
+  ]
+}

@@ -134,8 +134,10 @@ export interface PopulationOptions {
   fixedTauAdapt?: number
   /** Fix CV1 (benign checks). */
   fixedCv1?: number
-  /** Benign case: symmetric, no adaptation loss, no familiarity, no drift (request 2a). */
+  /** Benign case: symmetric, no adaptation loss, no familiarity (request 2a). Drift and day level remain. */
   benign?: boolean
+  /** Habitual value at the peak (request 2a: the memo 3.4 formula assumes a centred window). */
+  centred?: boolean
 }
 
 /**
@@ -173,6 +175,7 @@ export function drawPlayer(id: number, opts: PopulationOptions): Level0Player {
     misadaptLoss = 0
     familiarity = 0
   }
+  if (opts.centred) offset = 0
 
   let stratum: Stratum = c >= 0.12 ? 'peaked' : c >= 0.06 ? 'middle' : 'flat'
   let secondPeak: Level0Player['secondPeak'] = null
