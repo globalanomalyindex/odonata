@@ -18,6 +18,10 @@ _Avoid_: plateau, flat region, confidence band (in player-facing text)
 The number of mouse counts that turn the player's view one full revolution; the study's core unit, independent of DPI.
 _Avoid_: sens (unqualified), eDPI
 
+**Yaw per count**:
+The degrees a specific game turns the view per mouse count at an In-game sensitivity of 1; the constant that converts Counts per 360 into that game's In-game sensitivity.
+_Avoid_: m_yaw (except in Source-engine text), yaw factor
+
 **cm/360**:
 The mouse travel, in centimetres, that turns the view one full revolution; Counts per 360 expressed in physical units through Calibration.
 _Avoid_: cm/rev, inches per 360
@@ -85,15 +89,19 @@ _Avoid_: test, eval, validation task
 ### Calibration
 
 **Calibration**:
-Determining the counts per inch a player's mouse actually produces, so Counts per 360 can be expressed as cm/360.
+Determining the CPI a player's mouse actually produces, so Counts per 360 can be expressed as cm/360.
 _Avoid_: DPI test, sensitivity calibration
 
-**Reference object**:
-Any object introduced solely to provide a known size for measurement, such as a card, ruler, or coin; excluded from Calibration.
-_Avoid_: calibration object
+**CPI**:
+Counts per inch: the counts a mouse actually reports per inch of travel on the player's surface, which can differ from its nominal DPI setting.
+_Avoid_: DPI (except when naming the vendor or firmware setting)
+
+**Physical reference**:
+Any physical thing whose size would supply Calibration's length scale, including a card or ruler, the keyboard, the mousepad, the mouse's own shell, the monitor's frame, and the player's body; never used.
+_Avoid_: reference object, calibration object
 
 **Self-reference**:
-A measurement reference drawn from the setup itself (mouse, mousepad, monitor, the player's body) or from data a device reports about itself.
+A length scale Calibration may use: data a device reports about itself, a physical law measured through time, or a sensor already in the computer or mouse used as an instrument.
 _Avoid_: built-in reference
 
 ### People
