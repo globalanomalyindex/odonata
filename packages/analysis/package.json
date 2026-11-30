@@ -1,0 +1,15 @@
+{
+  "name": "@odonata/analysis",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Selection estimator and Level 0 Simulated-player experiments (ADR-0007: the validated estimator is the shipped estimator).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "experiments": "node scripts/experiments.ts"
+  }
+}
