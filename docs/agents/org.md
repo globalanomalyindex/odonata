@@ -72,6 +72,7 @@ The orchestrator appends one line to `docs/orchestration/events.jsonl` at every 
 ## Stop rules
 
 - Every brief carries a budget and a stop-when. At either, the agent stops and reports with `Status: partial`.
+- Research budgets count fetches (any retrieval of a page or file: WebFetch, curl, API reads) and searches separately; the brief states both.
 - Research briefs ask closed questions: an answer, a confidence, sources. A survey without a question is not a brief.
 - One re-scope per ticket. A second miss means split it or drop it.
 - A ticket that no longer serves the central question closes as `wontfix`.

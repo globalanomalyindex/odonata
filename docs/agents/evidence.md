@@ -19,3 +19,7 @@ A claim's level is the level of its weakest link. A number from a source that wa
 A vendor document fetched from a mirror counts as the vendor's (E2) when its part number, revision and date are recorded.
 
 A number read off a published figure is our own measurement: E3 when the extraction script and the extracted points are committed, otherwise E5.
+
+Browser or OS source code at a recorded commit, and a statement by the vendor's own engineer in the vendor's official tracker, are E2 for what they state. A version or date they do not state is an inference (E5).
+
+A passage-read E1 needs the quoted words from the raw text. A fetch tool that returns a summary does not count as reading the passage verbatim.

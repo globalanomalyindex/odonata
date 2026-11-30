@@ -499,8 +499,8 @@ Paths read: /private/tmp/claude-501/-Volumes-WD-BLACK-Claude-campeon-aim-new/f88
 
 The PI accepted every recommendation, 2026-11-30.
 
-1. **Sliding surface (R1).** A surface the mouse only slides on is allowed. Gravity supplies the length; the surface's size is never used. M8 stays in. Player instructions must get the surface to 85° or steeper. Verification (#7, docs/design/verification/gravity-toss.md) replaced the memo's estimate: about 0.2–0.5% at 85° or steeper on a rigid hard pad, 0.7–1.3% at 80°, cloth pads unknown until the load term is measured.
-2. **Audio instruments (R3).** Earbuds, a headset or a webcam microphone may serve as instruments; their sizes are never used. M9 stays in.
+1. **Sliding surface (R3).** A surface the mouse only slides on is allowed. Gravity supplies the length; the surface's size is never used. M8 stays in. Player instructions must get the surface to 85° or steeper. Verification (#7, docs/design/verification/gravity-toss.md) replaced the memo's estimate: about 0.2–0.5% at 85° or steeper on a rigid hard pad, 0.7–1.3% at 80°, cloth pads unknown until the load term is measured.
+2. **Audio instruments (R1).** Earbuds, a headset or a webcam microphone may serve as instruments; their sizes are never used. M9 stays in.
 3. **Phone (R2).** Not in v1. M12 is revisited only if both M8 and M9 fail their tests.
 4. **Trackpad extents.** A trackpad's self-declared size counts as the device reporting on itself. It ranks low and gets no test.
 5. **What the prior learns from.** M13's per-model corrections learn only from Odonata's own M8 and M9 measurements, never from reviewers' rig data (which traces back to a ruler in someone else's lab).
