@@ -25,6 +25,8 @@ The study's two novel problems (the algorithm that turns dragonfly research into
 | A: algorithm | Bio-inspired systems researcher: Niche designs scaled from dragonfly conditions | Adaptive-experimentation researcher: Selection under noise and adaptation |
 | B: Calibration | Sensing & HID inventor: new Self-reference methods | Metrology statistician: fusing weak references into one estimate with honest uncertainty |
 
+**Fable-led variant.** When the problem is open invention rather than choosing between known approaches, the order flips at the PI's direction: the Chief Architect leads phase one as researcher, the two `opus` helpers verify its top candidates in phase two (prior art; physics and API feasibility), a hardware spike on the PI's setup follows, and the Chief Architect finalises only if verification changes the ranking. Cell B runs this way.
+
 ### Specialists
 
 | Role | Model | Owned paths | Expertise |
