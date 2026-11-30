@@ -82,6 +82,10 @@ _Avoid_: score (unqualified), accuracy, throughput
 The most common existing way players find a sensitivity, run inside the app as the comparison to Selection.
 _Avoid_: control, baseline method
 
+**Current sensitivity**:
+The Counts per 360 a Participant already plays at before the study; the third arm of the head-to-head, beside Selection and the Standard procedure.
+_Avoid_: old sens, default sens
+
 **Benchmark**:
 A fixed set of conventional aim tasks, outside the Niche, that neither Selection nor the Standard procedure was tuned on; it judges the sensitivities they produce.
 _Avoid_: test, eval, validation task
