@@ -23,7 +23,7 @@ The Chief Architect is called only for hard design and engineering calls: the se
 | Neuroethologist | `opus` | `docs/research/neuro/` | dragonfly interception: sensing, neural circuits, steering control, ecology and development |
 | Motor-control scientist | `opus` | `docs/research/motor/` | human aiming: control-display gain, submovements, Fitts' law, motor noise, prior sensitivity studies |
 | Input & calibration engineer | `opus` | `docs/research/calibration/`, `packages/calibration/` | HID, raw input, sensor DPI, display geometry, cm/360 |
-| Engine engineer | `sonnet` | `packages/arena/` | the aiming test harness: rendering, frame timing, input capture |
+| Engine engineer | `sonnet` | `packages/niche/` | the Niche: Prey simulation, rendering, frame timing, input capture |
 | Netcode & latency engineer | `sonnet` | `packages/telemetry/` | end-to-end latency, timing jitter, prediction models, data capture and transport |
 | Statistician | `opus` | `packages/analysis/` | the estimator, simulated players, analysis, power |
 
