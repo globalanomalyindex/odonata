@@ -1,8 +1,8 @@
 /**
- * Node-only driver: runs memo 10 helper-2 requests 1-7 at full size and
+ * Node-only driver: executes memo 10 helper-2 requests 1-7 at full size and
  * writes results/experiments-seed<seed>.json. Not part of src/ (it uses fs and
  * process). Usage, from packages/analysis:
- *   node scripts/run-experiments.ts [seed] [part]
+ *   node scripts/experiments.ts [seed] [part]
  * part is one of: all (default), main, request2, request3, request4, request5, request6, request7.
  * The printed digest is an FNV-1a hash of the JSON; equal seeds give equal digests.
  */
@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   bootstrapComparison, c36Figures, compareDesigns, coverageReport, cMeasurement, cSweep, cv1Measurement, equivarianceCheck,
-  fallbackTable, formulaCheck, gammaCalibration, missComparison, orderWarmup, runMain, runSpecial, splitByStratum,
+  fallbackTable, formulaCheck, gammaCalibration, missComparison, orderWarmup, simulateMain, simulateSpecial, splitByStratum,
   strataReport, vTable,
 } from '../src/requests.ts'
 
@@ -38,16 +38,16 @@ function timed<T>(label: string, f: () => T): T {
 }
 
 const want = (p: string) => part === 'all' || part === p
-const out: Record<string, unknown> = { seed, part, script: 'packages/analysis/scripts/run-experiments.ts' }
+const out: Record<string, unknown> = { seed, part, script: 'packages/analysis/scripts/experiments.ts' }
 
 const N = 2000
-let main: ReturnType<typeof runMain> | null = null
-const getMain = () => (main ??= timed('main population', () => runMain(N, seed)))
+let main: ReturnType<typeof simulateMain> | null = null
+const getMain = () => (main ??= timed('main population', () => simulateMain(N, seed)))
 
 if (want('main') || want('request2') || want('request6')) getMain()
 
 if (want('main')) {
-  const exactlyFlat = timed('exactly flat', () => runSpecial(N, seed, 'exactlyFlat'))
+  const exactlyFlat = timed('exactly flat', () => simulateSpecial(N, seed, 'exactlyFlat'))
   const eq = timed('equivariance', () => equivarianceCheck(200, seed))
   out.vTable = vTable(getMain(), exactlyFlat, eq)
   out.c36 = c36Figures(getMain())
@@ -55,7 +55,7 @@ if (want('main')) {
 }
 if (want('request2')) {
   out.formula = timed('formula', () => formulaCheck(N, seed))
-  const control = timed('no-recentre control', () => runMain(N, seed, { recentre: false }))
+  const control = timed('no-recentre control', () => simulateMain(N, seed, { recentre: false }))
   out.coverage = coverageReport(getMain(), control)
   out.gamma = timed('gamma', () => gammaCalibration(N, seed))
   out.bootstrap = timed('bootstrap', () => bootstrapComparison(300, 40, 200, seed))
@@ -66,9 +66,9 @@ if (want('request5')) out.miss = timed('miss proxy', () => missComparison(6, see
 if (want('request6')) {
   const groups = [
     ...splitByStratum(getMain()),
-    { name: 'exactly flat (c = 0)', outs: timed('exactly flat', () => runSpecial(N, seed, 'exactlyFlat')) },
-    { name: 'two peaks 1.5 octaves apart', outs: timed('two peaks', () => runSpecial(N, seed, 'twoPeak')) },
-    { name: '5% outlier visits', outs: timed('outliers', () => runSpecial(N, seed, 'outlier')) },
+    { name: 'exactly flat (c = 0)', outs: timed('exactly flat', () => simulateSpecial(N, seed, 'exactlyFlat')) },
+    { name: 'two peaks 1.5 octaves apart', outs: timed('two peaks', () => simulateSpecial(N, seed, 'twoPeak')) },
+    { name: '5% outlier visits', outs: timed('outliers', () => simulateSpecial(N, seed, 'outlier')) },
   ]
   out.strata = strataReport(groups)
 }

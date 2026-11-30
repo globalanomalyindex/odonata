@@ -65,7 +65,7 @@ function playSequence(p: Level0Player, xs: number[], rng: Rng, adaptedTo: number
 // ---------------------------------------------------------------------------
 // Design 1: tournament
 
-export function runTournament(p: Level0Player, seed: number, generations: number, config: SelectionConfig = DEFAULT_SELECTION): PlayerOutcome {
+export function simulateTournament(p: Level0Player, seed: number, generations: number, config: SelectionConfig = DEFAULT_SELECTION): PlayerOutcome {
   const step = 0.5
   let survivors = [-1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75].map((d) => p.habitual + d)
   let finalists: number[] = []
@@ -255,7 +255,7 @@ function maximiserInterval(fit: GpFit, xs: number[], rng: Rng, draws: number, le
   return [quantile(arg, (1 - level) / 2), quantile(arg, 1 - (1 - level) / 2)]
 }
 
-export function runBayesOpt(p: Level0Player, seed: number, generations: number, config: SelectionConfig = DEFAULT_SELECTION): PlayerOutcome {
+export function simulateBayesOpt(p: Level0Player, seed: number, generations: number, config: SelectionConfig = DEFAULT_SELECTION): PlayerOutcome {
   const xs = grid(p.habitual, GP_GRID_HALF, 0.05)
   const coarse = grid(p.habitual, GP_GRID_HALF, 0.1)
   const data: SimpleVisit[] = []

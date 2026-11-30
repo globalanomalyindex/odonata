@@ -1,7 +1,7 @@
 {
   "seed": 1,
   "part": "all",
-  "script": "packages/analysis/scripts/run-experiments.ts",
+  "script": "packages/analysis/scripts/experiments.ts",
   "vTable": [
     {
       "id": "V1",
@@ -2184,7 +2184,7 @@
       {
         "tauAdapt": 0.2,
         "best": "sweep W=30/18",
-        "runnerUp": "sweep W=15/9",
+        "secondBest": "sweep W=15/9",
         "mseGap": {
           "value": 0.012702485760302112,
           "se": 0.011671458672936612,
@@ -2195,7 +2195,7 @@
       {
         "tauAdapt": 0.4,
         "best": "sweep W=30/18",
-        "runnerUp": "sweep W=15/9",
+        "secondBest": "sweep W=15/9",
         "mseGap": {
           "value": 0.02332630996374591,
           "se": 0.013181823829485483,
@@ -2206,7 +2206,7 @@
       {
         "tauAdapt": 0.6,
         "best": "sweep W=30/18",
-        "runnerUp": "sweep W=15/9",
+        "secondBest": "sweep W=15/9",
         "mseGap": {
           "value": 0.025502159892465504,
           "se": 0.013864729400940154,
@@ -2217,7 +2217,7 @@
       {
         "tauAdapt": 0.8,
         "best": "sweep W=30/18",
-        "runnerUp": "random W=30/18",
+        "secondBest": "random W=30/18",
         "mseGap": {
           "value": 0.029722088080042158,
           "se": 0.012399971638723688,
@@ -2228,7 +2228,7 @@
       {
         "tauAdapt": 1,
         "best": "sweep W=30/18",
-        "runnerUp": "random W=30/18",
+        "secondBest": "random W=30/18",
         "mseGap": {
           "value": 0.015486413682871633,
           "se": 0.013909210456303623,

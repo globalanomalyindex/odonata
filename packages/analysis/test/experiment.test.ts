@@ -2,28 +2,28 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { runBayesOpt, runTournament } from '../src/alternatives.ts'
-import { runSweep, runSweepPopulation, WITHIN_15 } from '../src/experiment.ts'
+import { simulateBayesOpt, simulateTournament } from '../src/alternatives.ts'
+import { simulateSweep, simulateSweepPopulation, WITHIN_15 } from '../src/experiment.ts'
 import { coverage, shareWithin } from '../src/metrics.ts'
 import { discriminability, strikePanel } from '../src/missProxy.ts'
-import { equivarianceCheck, missComparison, runMain, runSpecial, strataReport, vTable, cSweep } from '../src/requests.ts'
+import { equivarianceCheck, missComparison, simulateMain, simulateSpecial, strataReport, vTable, cSweep } from '../src/requests.ts'
 import { drawPlayer, drawPopulation, logCurve } from '../src/simulatedPlayer.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
 
 describe('determinism (acceptance 2)', () => {
   it('gives identical output for the same seed and different output for another seed', () => {
-    const a = JSON.stringify(runMain(60, 11))
-    const b = JSON.stringify(runMain(60, 11))
-    const c = JSON.stringify(runMain(60, 12))
+    const a = JSON.stringify(simulateMain(60, 11))
+    const b = JSON.stringify(simulateMain(60, 11))
+    const c = JSON.stringify(simulateMain(60, 12))
     expect(a).toBe(b)
     expect(a).not.toBe(c)
   })
 
   it('is deterministic for the alternative designs and the Miss proxy too', () => {
     const p = drawPlayer(3, { size: 4, seed: 5 })
-    expect(JSON.stringify(runTournament(p, 5, 4))).toBe(JSON.stringify(runTournament(p, 5, 4)))
-    expect(JSON.stringify(runBayesOpt(p, 5, 2))).toBe(JSON.stringify(runBayesOpt(p, 5, 2)))
+    expect(JSON.stringify(simulateTournament(p, 5, 4))).toBe(JSON.stringify(simulateTournament(p, 5, 4)))
+    expect(JSON.stringify(simulateBayesOpt(p, 5, 2))).toBe(JSON.stringify(simulateBayesOpt(p, 5, 2)))
     const m = strikePanel(1, 5)[0]!
     expect(discriminability(m, 'stays', 3, 5, 500, 2000)).toEqual(discriminability(m, 'stays', 3, 5, 500, 2000))
     expect(missComparison(1, 5, 300, 1000)).toEqual(missComparison(1, 5, 300, 1000))
@@ -78,7 +78,7 @@ describe('Level 0 Simulated player', () => {
 
 describe('Selection on Level 0 (small populations)', () => {
   it('recovers a sharply peaked Ideal sensitivity', () => {
-    const outs = runSweepPopulation(drawPopulation({ size: 150, seed: 4, fixedC: 0.3 }), 4, { generations: 4 })
+    const outs = simulateSweepPopulation(drawPopulation({ size: 150, seed: 4, fixedC: 0.3 }), 4, { generations: 4 })
     expect(shareWithin(outs, 4, WITHIN_15).value).toBeGreaterThan(0.85)
     expect(coverage(outs, 4).value).toBeGreaterThan(0.8)
   })
@@ -88,8 +88,8 @@ describe('Selection on Level 0 (small populations)', () => {
   })
 
   it('implements CONFIRMED_FLAT: rare on peaked Players, reported per stratum', () => {
-    const main = runMain(150, 6)
-    const flat = runSpecial(150, 6, 'exactlyFlat')
+    const main = simulateMain(150, 6)
+    const flat = simulateSpecial(150, 6, 'exactlyFlat')
     const rows = strataReport([{ name: 'main', outs: main }, { name: 'exactly flat', outs: flat }])
     const mainRow = rows[0]!
     expect(mainRow.falseFlatRate['0.02']!.value).toBeLessThan(0.05)
@@ -100,7 +100,7 @@ describe('Selection on Level 0 (small populations)', () => {
 
   it('records per-Prey data for the bootstrap when asked', () => {
     const p = drawPlayer(0, { size: 1, seed: 9 })
-    const t = runSweep(p, 9, { generations: 2 }, true)
+    const t = simulateSweep(p, 9, { generations: 2 }, true)
     expect(t.prey.length).toBe(t.visits.length)
     expect(t.prey[0]!.captures.length).toBe(27)
   })

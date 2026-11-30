@@ -15,7 +15,7 @@ const pct = (e: E) => `${(100 * e.value).toFixed(1)}% ± ${(100 * e.se).toFixed(
 const num = (e: E, d = 3) => `${e.value.toFixed(d)} ± ${Number.isFinite(e.se) ? e.se.toFixed(d) : '-'} (n=${e.n})`
 const f = (x: number, d = 3) => (Number.isFinite(x) ? x.toFixed(d) : String(x))
 
-L.push(`# Level 0 results, seed ${seed}`, '', 'Script: packages/analysis/scripts/run-experiments.ts; rendered by scripts/render-summary.ts.', '')
+L.push(`# Level 0 results, seed ${seed}`, '', 'Script: packages/analysis/scripts/experiments.ts; rendered by scripts/render-summary.ts.', '')
 L.push('## Request 1: V table', '', '| # | Criterion | Pass mark | Memo | Reproduced | Pass |', '| - | - | - | - | - | - |')
 for (const v of r.vTable) {
   const isPct = v.memoValue !== null ? v.memoValue <= 1 && !String(v.id).startsWith('V5') && v.id !== 'V8' : !String(v.id).startsWith('V5') && !String(v.id).startsWith('V9')
@@ -42,8 +42,8 @@ for (const d of r.designs) L.push(`| ${d.design} | ${num(d.rmse)} | ${f(d.median
 
 L.push('', '## Request 4: order and Warm-up, Generation 4', '', '| tau (min) | Order | Warm-up out/return | Bias toward habitual (oct) | RMSE (oct) | Within 15% | Coverage |', '| - | - | - | - | - | - | - |')
 for (const o of r.orderWarmup.rows) L.push(`| ${o.tauAdapt} | ${o.order} | ${o.warmup.join('/')} | ${num(o.bias)} | ${num(o.rmse)} | ${pct(o.within15All)} | ${pct(o.coverageAll)} |`)
-L.push('', '| tau | Best (lowest RMSE) | Runner-up | Paired MSE gap | Decisive (> 2 SE) |', '| - | - | - | - | - |')
-for (const w of r.orderWarmup.winners) L.push(`| ${w.tauAdapt} | ${w.best} | ${w.runnerUp} | ${w.mseGap.value.toExponential(2)} ± ${w.mseGap.se.toExponential(2)} | ${w.decisive} |`)
+L.push('', '| tau | Best (lowest RMSE) | Second best | Paired MSE gap | Decisive (> 2 SE) |', '| - | - | - | - | - |')
+for (const w of r.orderWarmup.winners) L.push(`| ${w.tauAdapt} | ${w.best} | ${w.secondBest} | ${w.mseGap.value.toExponential(2)} ± ${w.mseGap.se.toExponential(2)} | ${w.decisive} |`)
 
 L.push('', '## Request 5: Miss rule (Level 0 proxy)', '', '| Rule | Lockout (latencies) | D/min min | median | max | c median | CV1 median | Capture ratio median | Peak shift median (oct) |', '| - | - | - | - | - | - | - | - | - |')
 for (const m of r.miss) L.push(`| ${m.rule} | ${m.lockout} | ${f(m.dMin)} | ${f(m.dMedian)} | ${f(m.dMax)} | ${f(m.cMedian)} | ${f(m.cv1Median)} | ${f(m.captureRatioMedian)} | ${f(m.peakShiftMedian)} |`)

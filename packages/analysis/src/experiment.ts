@@ -114,12 +114,12 @@ export interface SweepTrace {
 }
 
 /**
- * Run Design 3 (memo 3.1) on one Simulated player for `generations`
+ * Simulate Design 3 (memo 3.1) on one Simulated player for `generations`
  * Generations without stopping, recording the stop status each Generation
  * would have returned (stopping depends only on data so far, so the first
  * non-CONTINUE status is where Selection would stop).
  */
-export function runSweep(p: Level0Player, seed: number, options: Partial<SweepOptions> = {}, keepPrey = false): SweepTrace {
+export function simulateSweep(p: Level0Player, seed: number, options: Partial<SweepOptions> = {}, keepPrey = false): SweepTrace {
   const o: SweepOptions = { ...DEFAULT_SWEEP, ...options }
   const config = o.config
   const visits: VisitRecord[] = []
@@ -158,6 +158,6 @@ export function runSweep(p: Level0Player, seed: number, options: Partial<SweepOp
   }
 }
 
-export function runSweepPopulation(players: Level0Player[], seed: number, options: Partial<SweepOptions> = {}): PlayerOutcome[] {
-  return players.map((p) => runSweep(p, seed, options).outcome)
+export function simulateSweepPopulation(players: Level0Player[], seed: number, options: Partial<SweepOptions> = {}): PlayerOutcome[] {
+  return players.map((p) => simulateSweep(p, seed, options).outcome)
 }

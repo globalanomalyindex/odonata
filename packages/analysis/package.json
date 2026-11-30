@@ -10,6 +10,6 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "experiments": "node scripts/run-experiments.ts"
+    "experiments": "node scripts/experiments.ts"
   }
 }

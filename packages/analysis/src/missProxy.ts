@@ -13,7 +13,7 @@
  *
  * Miss rules compared (memo 2.4 "Miss lockout P", draft "Fitness clock" text):
  *   - 'stays': the Prey stays, the Strike is locked for P latencies while the
- *     Prey's clock runs; the next Strike comes after the later of the lockout
+ *     Prey's clock continues; the next Strike comes after the later of the lockout
  *     and a re-aim time (Gamma(4), mean a0 * 2^(beta d) / 2); the Prey leaves
  *     uncaptured at its life.
  *   - 'leaves': the Prey leaves at the Miss; the Fitness clock is charged the

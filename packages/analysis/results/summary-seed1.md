@@ -1,6 +1,6 @@
 # Level 0 results, seed 1
 
-Script: packages/analysis/scripts/run-experiments.ts; rendered by scripts/render-summary.ts.
+Script: packages/analysis/scripts/experiments.ts; rendered by scripts/render-summary.ts.
 
 ## Request 1: V table
 
@@ -180,7 +180,7 @@ Chosen GAMMA (smallest grid value with pooled G2-6 coverage >= 90%): 1.25; linea
 | 1 | random | 15/9 | -0.027 ± 0.014 (n=1000) | 0.431 ± 0.029 (n=1000) | 58.7% ± 1.6 (n=1000) | 86.3% ± 1.1 (n=1000) |
 | 1 | random | 30/18 | -0.040 ± 0.012 (n=1000) | 0.377 ± 0.015 (n=1000) | 56.8% ± 1.6 (n=1000) | 85.9% ± 1.1 (n=1000) |
 
-| tau | Best (lowest RMSE) | Runner-up | Paired MSE gap | Decisive (> 2 SE) |
+| tau | Best (lowest RMSE) | Second best | Paired MSE gap | Decisive (> 2 SE) |
 | - | - | - | - | - |
 | 0.2 | sweep W=30/18 | sweep W=15/9 | 1.27e-2 ± 1.17e-2 | false |
 | 0.4 | sweep W=30/18 | sweep W=15/9 | 2.33e-2 ± 1.32e-2 | false |

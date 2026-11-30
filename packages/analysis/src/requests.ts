@@ -1,12 +1,12 @@
 /**
  * The helper-2 verification requests of memo 10 (requests 1-7) as pure,
  * seeded experiment functions. Each returns plain data; the Node-only script
- * scripts/run-experiments.ts writes it to disk. Population size and seed are
- * parameters so tests can run the same code small.
+ * scripts/experiments.ts writes it to disk. Population size and seed are
+ * parameters so tests can exercise the same code small.
  */
-import { runBayesOpt, runTournament } from './alternatives.ts'
+import { simulateBayesOpt, simulateTournament } from './alternatives.ts'
 import {
-  runSweep, runSweepPopulation, WITHIN_15, WITHIN_25, type GenerationOutcome, type PlayerOutcome, type SweepOptions,
+  simulateSweep, simulateSweepPopulation, WITHIN_15, WITHIN_25, type GenerationOutcome, type PlayerOutcome, type SweepOptions,
 } from './experiment.ts'
 import {
   ALL, FLAT, MIDDLE, PEAKED, atGeneration, biasTowardHabitual, confirmedWithin, coverage, firstStatus, fitnessWithin,
@@ -33,12 +33,12 @@ export interface VRow {
   pass: boolean | null
 }
 
-export function runMain(size: number, seed: number, options: Partial<SweepOptions> = {}): PlayerOutcome[] {
-  return runSweepPopulation(drawPopulation({ size, seed }), seed, { generations: 8, ...options })
+export function simulateMain(size: number, seed: number, options: Partial<SweepOptions> = {}): PlayerOutcome[] {
+  return simulateSweepPopulation(drawPopulation({ size, seed }), seed, { generations: 8, ...options })
 }
 
-export function runSpecial(size: number, seed: number, special: NonNullable<PopulationOptions['special']>, options: Partial<SweepOptions> = {}): PlayerOutcome[] {
-  return runSweepPopulation(drawPopulation({ size, seed, special }), seed, { generations: 8, ...options })
+export function simulateSpecial(size: number, seed: number, special: NonNullable<PopulationOptions['special']>, options: Partial<SweepOptions> = {}): PlayerOutcome[] {
+  return simulateSweepPopulation(drawPopulation({ size, seed, special }), seed, { generations: 8, ...options })
 }
 
 /** V9 at Level 0: translate a Player by +1 octave (double every Counts per 360); the result must translate by exactly 1. */
@@ -47,8 +47,8 @@ export function equivarianceCheck(size: number, seed: number): { maxDeviation: n
   for (let id = 0; id < size; id++) {
     const p = drawPlayer(id, { size, seed })
     const q: Level0Player = { ...p, peak: p.peak + 1, habitual: p.habitual + 1, ideal: p.ideal + 1, idealNoFamiliarity: p.idealNoFamiliarity + 1 }
-    const a = runSweep(p, seed, { generations: 4 }).outcome
-    const b = runSweep(q, seed, { generations: 4 }).outcome
+    const a = simulateSweep(p, seed, { generations: 4 }).outcome
+    const b = simulateSweep(q, seed, { generations: 4 }).outcome
     a.generations.forEach((r, i) => {
       const s = b.generations[i] as GenerationOutcome
       worst = Math.max(worst, Math.abs(s.xHat - r.xHat - 1), Math.abs(s.lo - r.lo - 1), Math.abs(s.hi - r.hi - 1))
@@ -125,8 +125,8 @@ export function fallbackTable(size: number, seed: number, main: PlayerOutcome[])
     shareWithin(outs, g, WITHIN_15, PEAKED), shareWithin(outs, g, WITHIN_15), shareWithin(outs, g, WITHIN_25),
   ]
   // 15-minute Generations: 330 Prey is about 10.2 min, so about 485 Prey; Warm-ups unchanged (114), scored (485 - 114) / 8 = 46 per visit.
-  const f1 = runMain(size, seed, { generations: 4, config: { ...DEFAULT_SELECTION, scoredPrey: 46 } })
-  const f3 = runMain(size, seed, { generations: 4, provisionalBetweenGenerations: true })
+  const f1 = simulateMain(size, seed, { generations: 4, config: { ...DEFAULT_SELECTION, scoredPrey: 46 } })
+  const f3 = simulateMain(size, seed, { generations: 4, provisionalBetweenGenerations: true })
   const flatOnly = main.filter(FLAT)
   return [
     { id: 'F1', label: '15-minute Generations (46 scored Prey per visit), 4 of them', memo: ['93%', '71%', '86%'], memoValues: [0.93, 0.71, 0.86], reproduced: triple(f1, 4) },
@@ -172,9 +172,9 @@ function sdWithSe(xs: number[]): Estimate1 {
 export function formulaCheck(size: number, seed: number, cs = [0.05, 0.08, 0.12, 0.2, 0.3], g = 4): FormulaRow[] {
   return cs.map((c) => {
     const benign = drawPopulation({ size, seed, fixedC: c, fixedCv1: 0.85, benign: true, centred: true })
-    const outs = runSweepPopulation(benign, seed, { generations: g, recentre: false })
+    const outs = simulateSweepPopulation(benign, seed, { generations: g, recentre: false })
     const errs = outs.map((o) => atGeneration(o, g).error)
-    const full = runSweepPopulation(drawPopulation({ size, seed, fixedC: c, fixedCv1: 0.85 }), seed, { generations: g })
+    const full = simulateSweepPopulation(drawPopulation({ size, seed, fixedC: c, fixedCv1: 0.85 }), seed, { generations: g })
     const fullErrs = full.map((o) => atGeneration(o, g).error)
     const f = formulaSd(0.85, c, 1, 216, g)
     const fk = formulaSd(0.85, -Math.log(1 - c), 1, 216, g)
@@ -239,7 +239,7 @@ export interface GammaRow {
 export function gammaCalibration(size: number, seed: number, gammas = [1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3]): { rows: GammaRow[]; chosen: number | null; interpolated: number | null } {
   const players = drawPopulation({ size, seed })
   const rows = gammas.map((gamma) => {
-    const outs = runSweepPopulation(players, seed, { generations: 8, config: withGamma(gamma) })
+    const outs = simulateSweepPopulation(players, seed, { generations: 8, config: withGamma(gamma) })
     const perG = [2, 3, 4, 5, 6].map((g) => coverage(outs, g).value)
     const perStratum = [2, 3, 4, 5, 6].flatMap((g) => [PEAKED, MIDDLE, FLAT].map((f) => coverage(outs, g, f).value))
     const stops = outs.map((o) => stoppingGeneration(o))
@@ -319,7 +319,7 @@ export function bootstrapComparison(replicates: number, bootstrapped: number, re
     const deltas: number[] = []
     const covers: boolean[] = []
     for (let r = 0; r < replicates; r++) {
-      const trace = runSweep(p, seed + 1000 * (r + 1), { generations: 4, ...cs.sweep }, r < bootstrapped)
+      const trace = simulateSweep(p, seed + 1000 * (r + 1), { generations: 4, ...cs.sweep }, r < bootstrapped)
       const g4 = atGeneration(trace.outcome, 4)
       errs.push(g4.error)
       deltas.push(g4.vertexSe)
@@ -377,9 +377,9 @@ function designRow(design: string, outs: PlayerOutcome[], g: number): DesignRow 
 export function compareDesigns(size: number, seed: number, g = 4): DesignRow[] {
   const players = drawPopulation({ size, seed })
   return [
-    designRow('Design 1: replica + tournament', players.map((p) => runTournament(p, seed, g)), g),
-    designRow('Design 2: Bayesian optimisation (GP + expected improvement)', players.map((p) => runBayesOpt(p, seed, g)), g),
-    designRow('Design 3: sweep + pooled quadratic + Fieller (memo 3.1)', runSweepPopulation(players, seed, { generations: g }), g),
+    designRow('Design 1: replica + tournament', players.map((p) => simulateTournament(p, seed, g)), g),
+    designRow('Design 2: Bayesian optimisation (GP + expected improvement)', players.map((p) => simulateBayesOpt(p, seed, g)), g),
+    designRow('Design 3: sweep + pooled quadratic + Fieller (memo 3.1)', simulateSweepPopulation(players, seed, { generations: g }), g),
   ]
 }
 
@@ -399,8 +399,8 @@ export interface OrderWarmupRow {
 export interface OrderWarmupWinner {
   tauAdapt: number
   best: string
-  runnerUp: string
-  /** Paired difference in mean squared error, runner-up minus best, with its SE. */
+  secondBest: string
+  /** Paired difference in mean squared error, second best minus best, with its SE. */
   mseGap: Estimate1
   decisive: boolean
 }
@@ -414,7 +414,7 @@ export function orderWarmup(size: number, seed: number, taus = [0.2, 0.4, 0.6, 0
     for (const order of ['sweep', 'random'] as const) {
       for (const wu of warmups) {
         const config = { ...DEFAULT_SELECTION, warmupOutward: wu[0], warmupReturn: wu[1] }
-        const outs = runSweepPopulation(players, seed, { generations: 4, order, config })
+        const outs = simulateSweepPopulation(players, seed, { generations: 4, order, config })
         rows.push({ tauAdapt: tau, order, warmup: wu, bias: biasTowardHabitual(outs, 4), rmse: rmse(outs, 4), within15All: shareWithin(outs, 4, WITHIN_15), coverageAll: coverage(outs, 4) })
         errsBy.push({ key: `${order} W=${wu[0]}/${wu[1]}`, e2: outs.map((o) => atGeneration(o, 4).error ** 2) })
       }
@@ -423,7 +423,7 @@ export function orderWarmup(size: number, seed: number, taus = [0.2, 0.4, 0.6, 0
     const best = ranked[0] as (typeof ranked)[number]
     const second = ranked[1] as (typeof ranked)[number]
     const gap = meanWithSe(second.e2.map((v, i) => v - (best.e2[i] as number)))
-    winners.push({ tauAdapt: tau, best: best.key, runnerUp: second.key, mseGap: gap, decisive: gap.value > 2 * gap.se })
+    winners.push({ tauAdapt: tau, best: best.key, secondBest: second.key, mseGap: gap, decisive: gap.value > 2 * gap.se })
   }
   return { rows, winners }
 }
@@ -537,7 +537,7 @@ export interface CSweepRow {
 
 export function cSweep(size: number, seed: number, cs = [0.04, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2, 0.25, 0.3]): { rows: CSweepRow[]; smallestPassing: number | null; interpolatedCrossing: number | null } {
   const rows = cs.map((c) => {
-    const outs = runSweepPopulation(drawPopulation({ size, seed, fixedC: c }), seed, { generations: 4 })
+    const outs = simulateSweepPopulation(drawPopulation({ size, seed, fixedC: c }), seed, { generations: 4 })
     const w = shareWithin(outs, 4, WITHIN_15)
     return { c, within15G4: w, pass: w.value >= 0.75 }
   })
@@ -606,7 +606,7 @@ export function cMeasurement(size: number, seed: number, cs = [0.06, 0.12, 0.2, 
       const players = drawPopulation(opts)
       const chats: number[] = []
       for (const p of players) {
-        const trace = runSweep(p, seed, { generations: g })
+        const trace = simulateSweep(p, seed, { generations: g })
         const est = estimate(trace.visits, DEFAULT_SELECTION)
         chats.push(1 - Math.exp(est.a))
       }
