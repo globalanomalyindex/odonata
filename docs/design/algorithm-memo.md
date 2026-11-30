@@ -1,4 +1,4 @@
-<!-- Design memo, cell A phase 1. Author: Chief Architect (fable, effort xhigh) as research lead. Normalized by the Normalizer (sonnet). Status: verified (#5, #6) and PI rulings received (round 5, below); awaiting the Chief Architect's consolidation pass (#9). Not yet accepted. -->
+<!-- Design memo, cell A phase 1. Author: Chief Architect (fable, effort xhigh) as research lead. Normalized by the Normalizer (sonnet). Status: superseded by docs/design/algorithm-spec.md (consolidation, #9). Kept as the design history; its claim IDs (A1-A42) are still cited from the specification. -->
 
 # Report: Design cell A, phase 1: the Odonata algorithm (Niche generator, Selection, instruments, Simulated player) (no issue number in the brief)
 
@@ -697,5 +697,5 @@ The PI accepted every recommendation, 2026-11-30. Verification findings that bea
 2. **Provisional result between Generations.** Allowed: "usable after the first session" is the product promise. Verification note: F3 found no gain from it, and no harm.
 3. **Wording.** The study says "Ideal sensitivity in the Niche"; the app uses plain wording. The three-arm Benchmark is the evidence that the result carries over to ordinary aiming.
 4. **Clock.** Each Player's measured latency sets the Niche's clock, clamped, with a fixed fallback when the measurement is unreliable (recommended 120-400 ms, fallback 200 ms). Verification note: VA1 found the clamp floor should be 100 ms and that the fallback's basis may make Prey speeds 1.33-2× low; consolidation sets the final numbers from that evidence and states any change.
-5. **Novelty (AM2).** Accepted. The claim narrows to what is new, and must also cite Martin et al. 2021 (prior art for the slip-number idea) and Zhang et al. 2017 (human-in-the-loop optimisation across generations).
+5. **Novelty (AM2).** Accepted. The claim narrows to what is new, and must also cite Martin et al. 2021 (prior art for the slip-number idea) and Zhang et al. 2017 (human-in-the-loop optimisation of a device setting from measured human performance; "across generations" was the orchestrator's wording, not the abstract's, and is dropped at #9).
 6. **Declining Prey, confidence level, estimand.** A Player may let Prey go without striking; it leaves when its time runs out. The Ideal range is a 90% confidence set. The result is the Player's peak now: a lasting edge from familiarity with their Current sensitivity is measured and reported, not corrected away.

@@ -7,3 +7,7 @@ Fitness is Captures per minute in the Niche, with each Miss costing a fixed time
 - **Capture ratio alone**: rewards slow, careful play; highest at the lowest sensitivities in prior work.
 - **Time to capture alone**: flat across a wide band, so it cannot locate a peak.
 - **Weighted speed-accuracy composite**: works, but the weights are arbitrary and invite tuning toward a desired answer.
+
+## Consequences
+
+In the Niche, the fixed time penalty is a Lockout fixed in the Player's own latencies, and the minutes are Fitness-clock minutes, which leave out the pause between Prey (ADR-0014).
