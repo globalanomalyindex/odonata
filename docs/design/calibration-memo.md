@@ -1,4 +1,4 @@
-<!-- Design memo, cell B phase 1. Author: Chief Architect (fable, effort xhigh) as research lead. Normalized by the Normalizer (sonnet). Status: awaiting PI rulings (grilling round 4) and phase-2 verification of M8 and M9/M10. Not yet accepted. -->
+<!-- Design memo, cell B phase 1. Author: Chief Architect (fable, effort xhigh) as research lead. Normalized by the Normalizer (sonnet). Status: PI rulings received (round 4, below); awaiting phase-2 verification of M8 (#7) and M9/M10 (#8). Not yet accepted. -->
 
 # Report: Calibration with no Physical reference: Self-reference methods invented, evaluated and ranked (design cell B, phase 1; brief B2, no issue number given)
 
@@ -494,3 +494,16 @@ Open questions:
 11. Returned in `docs/agents/templates/report.md` format. **Met.** Sections are Status, Answer, Claims, Decisions I made, Contradictions and open questions, Change requests, Not done. The memo adds Budget and Conventions lines under Status and a long Answer with numbered subsections, which the template allows as a sub-structure of Answer.
 
 Paths read: /private/tmp/claude-501/-Volumes-WD-BLACK-Claude-campeon-aim-new/f88d45a4-2000-4337-8b4c-d774b975f7d6/reports/B2-calibration-memo.md; /private/tmp/claude-501/-Volumes-WD-BLACK-Claude-campeon-aim-new/f88d45a4-2000-4337-8b4c-d774b975f7d6/scratchpad/briefs/B2-chief-architect-lead.md; /Volumes/WD_BLACK/Claude/campeon-aim-new/GLOSSARY.md; /Volumes/WD_BLACK/Claude/campeon-aim-new/docs/adr/0002-counts-per-360-is-the-core-unit.md; /Volumes/WD_BLACK/Claude/campeon-aim-new/docs/adr/0004-calibration-uses-no-physical-reference.md; /Volumes/WD_BLACK/Claude/campeon-aim-new/docs/adr/0007-one-typescript-codebase.md; /Volumes/WD_BLACK/Claude/campeon-aim-new/docs/adr/0009-player-data-stays-in-the-browser.md; /Volumes/WD_BLACK/Claude/campeon-aim-new/docs/research/calibration/reference-free-calibration.md (searched for C-numbers and M-labels only); /Volumes/WD_BLACK/Claude/campeon-aim-new/docs/agents/org.md (searched for cell B only).
+
+## PI rulings (grilling round 4)
+
+The PI accepted every recommendation, 2026-11-30.
+
+1. **Sliding surface (R1).** A surface the mouse only slides on is allowed. Gravity supplies the length; the surface's size is never used. M8 stays in. Player instructions must get the surface steep: accuracy runs from about 0.5% at 85° to about 0.9% at 80° (normalizer note C).
+2. **Audio instruments (R3).** Earbuds, a headset or a webcam microphone may serve as instruments; their sizes are never used. M9 stays in.
+3. **Phone (R2).** Not in v1. M12 is revisited only if both M8 and M9 fail their tests.
+4. **Trackpad extents.** A trackpad's self-declared size counts as the device reporting on itself. It ranks low and gets no test.
+5. **What the prior learns from.** M13's per-model corrections learn only from Odonata's own M8 and M9 measurements, never from reviewers' rig data (which traces back to a ruler in someone else's lab).
+6. **Room temperature.** A Player may optionally type in the room temperature for M9; it is a reading, not a size.
+7. **What "actual CPI" means.** CPI is defined as the mouse is held in play, at play speeds. M8 measures it unloaded, so EXP-1 also measures the loaded-to-unloaded difference to size M8's correction.
+8. **M13 pooling and ADR-0009.** Pooling uses only results a Player explicitly opts in to share, one upload at a time; ADR-0009 stays unchanged. Until enough Players opt in, M13 is a rough prior (about ±3%) and acts only as a gross-error check.

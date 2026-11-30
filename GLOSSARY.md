@@ -97,7 +97,7 @@ Determining the CPI a player's mouse actually produces, so Counts per 360 can be
 _Avoid_: DPI test, sensitivity calibration
 
 **CPI**:
-Counts per inch: the counts a mouse actually reports per inch of travel on the player's surface, which can differ from its nominal DPI setting.
+Counts per inch: the counts a mouse actually reports per inch of travel on the player's surface, held as in play and moved at play speeds; it can differ from its nominal DPI setting.
 _Avoid_: DPI (except when naming the vendor or firmware setting)
 
 **Physical reference**:
@@ -105,7 +105,7 @@ Any physical thing whose size would supply Calibration's length scale, including
 _Avoid_: reference object, calibration object
 
 **Self-reference**:
-A length scale Calibration may use: data a device reports about itself, a physical law measured through time, or a sensor already in the computer or mouse used as an instrument.
+A length scale Calibration may use: data a device reports about itself, a physical law measured through time, or a device in the Player's setup used as an instrument, never for its size (the mouse's sensor, a microphone, earbuds, a surface the mouse slides on).
 _Avoid_: built-in reference
 
 ### People

@@ -1,4 +1,4 @@
-<!-- Design memo, cell A phase 1. Author: Chief Architect (fable, effort xhigh) as research lead. Normalized by the Normalizer (sonnet). Status: awaiting phase-2 verification (#5 scaling law, #6 Statistician) and the PI's grilling round. Not yet accepted. -->
+<!-- Design memo, cell A phase 1. Author: Chief Architect (fable, effort xhigh) as research lead. Normalized by the Normalizer (sonnet). Status: verified (#5, #6) and PI rulings received (round 5, below); awaiting the Chief Architect's consolidation pass (#9). Not yet accepted. -->
 
 # Report: Design cell A, phase 1: the Odonata algorithm (Niche generator, Selection, instruments, Simulated player) (no issue number in the brief)
 
@@ -688,3 +688,14 @@ Other brief points:
 10. **Choices that may need PI confirmation:** 90% confidence for the Ideal range; the current peak as the estimand (draft ADR-0013); the X/Y/Z pass marks and 2,000/200 population sizes; and the requirement for unadjusted mouse counts (risk 10), which the Engine and Telemetry seats need.
 
 Source paths: report `/private/tmp/claude-501/-Volumes-WD-BLACK-Claude-campeon-aim-new/f88d45a4-2000-4337-8b4c-d774b975f7d6/reports/A2-algorithm-memo.md`; brief `/private/tmp/claude-501/-Volumes-WD-BLACK-Claude-campeon-aim-new/f88d45a4-2000-4337-8b4c-d774b975f7d6/scratchpad/briefs/A2-chief-architect-lead.md`.
+
+## PI rulings (grilling round 5)
+
+The PI accepted every recommendation, 2026-11-30. Verification findings that bear on a ruling are noted; the consolidation pass (#9) folds both in.
+
+1. **Flat top.** When a Player's Fitness curve is flat at the top, the headline becomes "finds your Ideal range, and shows the top is flat". An honest wide range is the result; a false peak is a defect. Verification note: measuring peakedness c on one Player to ±30% needs about 10,000 scored Prey (selection-statistics.md), so "measure the curve's steepness first" must be redesigned in consolidation, not run as written.
+2. **Provisional result between Generations.** Allowed: "usable after the first session" is the product promise. Verification note: F3 found no gain from it, and no harm.
+3. **Wording.** The study says "Ideal sensitivity in the Niche"; the app uses plain wording. The three-arm Benchmark is the evidence that the result carries over to ordinary aiming.
+4. **Clock.** Each Player's measured latency sets the Niche's clock, clamped, with a fixed fallback when the measurement is unreliable (recommended 120-400 ms, fallback 200 ms). Verification note: VA1 found the clamp floor should be 100 ms and that the fallback's basis may make Prey speeds 1.33-2× low; consolidation sets the final numbers from that evidence and states any change.
+5. **Novelty (AM2).** Accepted. The claim narrows to what is new, and must also cite Martin et al. 2021 (prior art for the slip-number idea) and Zhang et al. 2017 (human-in-the-loop optimisation across generations).
+6. **Declining Prey, confidence level, estimand.** A Player may let Prey go without striking; it leaves when its time runs out. The Ideal range is a 90% confidence set. The result is the Player's peak now: a lasting edge from familiarity with their Current sensitivity is measured and reported, not corrected away.
